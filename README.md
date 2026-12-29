@@ -56,7 +56,7 @@ database: see [database setup](docs/database.md).
 - [RFM segmentation report](reports/rfm_segmentation_report.md)
 - [Cohort and retention report](reports/cohort_retention_report.md)
 - [Churn model report](reports/churn_model_report.md)
-- [Power BI setup](dashboards/power_bi/README.md)
+- [Power BI dashboard guide](dashboards/power_bi/README.md)
 - [Technical decisions](docs/decisions.md)
 - [Resume bullets and interview notes](docs/resume_and_interview.md)
 
@@ -84,3 +84,12 @@ ruff format --check .
 | `reports/` | Generated reports and figures |
 | `docs/` | Project documentation |
 | `scripts/` | Command-line and utility scripts |
+
+## License
+
+The project code is under the [MIT License](LICENSE).
+
+The dataset is not covered by it. Online Retail II is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode): Chen, D. (2012). Online Retail II [Dataset]. UCI
+Machine Learning Repository. <https://doi.org/10.24432/C5CG6D>. If you share the reports, figures or exports made from
+it, keep this credit and say that the data was adapted. See [provenance and changes](docs/data_provenance.md).

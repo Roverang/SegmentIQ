@@ -8,6 +8,8 @@ version = "0.1.0"
 description = "A customer intelligence and predictive analytics platform."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "matplotlib>=3.11,<4",
     "numpy>=2.6,<3",

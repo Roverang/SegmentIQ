@@ -21,3 +21,4 @@
 | 05 | Use a fixed 365-day feature window | Otherwise later cutoffs would have longer histories than earlier ones |
 | 06 | Ship import-ready files instead of a Power BI report | Power BI Desktop was not available, so a report could not be built or checked |
 | 06 | Export expected measure values from PostgreSQL | Whoever imports the data can confirm the measures |
+| 07 | MIT license for the code only | The dataset keeps its own CC BY 4.0 license and credit |

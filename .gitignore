@@ -45,3 +45,7 @@ desktop.ini
 
 # Local PostgreSQL server
 .postgres/
+
+# Power BI files contain the imported data
+*.pbix
+*.pbit
