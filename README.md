@@ -2,7 +2,7 @@
 
 A customer intelligence and predictive analytics platform.
 
-**Status:** Phase 01, dataset acquisition and data profiling. No models or dashboards yet.
+**Status:** Phase 02, data engineering and SQL analytics. No models or dashboards yet.
 
 ## Setup
 
@@ -29,17 +29,23 @@ segmentiq-data all
 ```
 
 This downloads [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from
-UCI, checks its SHA-256, combines both worksheets and writes the report. The steps can also be run
-one at a time with `download`, `build` and `report`.
+UCI, checks its SHA-256, combines both worksheets, writes the quality report, loads PostgreSQL and
+runs the KPI queries. The steps can also be run one at a time with `download`, `build`, `report`,
+`load` and `analyze`. The last two need a database: see [database setup](docs/database.md).
 
 - [Data quality and feasibility report](reports/data_quality_report.md)
 - [Data dictionary](docs/data_dictionary.md)
 - [Metric definitions](docs/metric_definitions.md)
 - [Churn definition](docs/churn_definition.md)
 - [Provenance and license](docs/data_provenance.md)
-- [Proposed PostgreSQL schema](sql/schema_proposal.sql)
+- [Database setup and ETL](docs/database.md)
+- [SQL queries and KPIs](docs/sql_queries.md)
+- [SQL analytics report](reports/sql_analytics_report.md)
 
 ## Development
+
+The database tests are skipped unless `SEGMENTIQ_TEST_DATABASE_URL` is set. See
+[database setup](docs/database.md#tests).
 
 ```bash
 pytest

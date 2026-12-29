@@ -70,3 +70,6 @@ For 180 days, only two windows fit without overlap: 2010-12-01 (ends 2011-05-30)
 2011-11-28). That allows training and testing but no separate validation period, which is one reason
 180 days is a sensitivity check. The splits also fall in different seasons, so differences between them
 partly reflect the time of year.
+
+**180-day results are a sensitivity analysis only.** They show how conclusions change with a longer
+window. Do not use them to choose a model, and do not describe them as independently validated.
