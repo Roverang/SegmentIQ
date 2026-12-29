@@ -111,11 +111,17 @@ def simulated():
     )
 
 
-def test_test_data_cannot_influence_model_or_threshold(simulated, monkeypatch):
-    """Changing everything after the validation window must not change any choice."""
-    monkeypatch.setattr(churn, "BOOTSTRAPS", 20)
+@pytest.fixture
+def quick(monkeypatch):
+    """One setting per model family and few bootstrap samples, to keep the tests fast."""
     small = {k: v[:1] for k, v in churn.candidates().items()}
+    small["Random forest"][0].set_params(n_estimators=30)
     monkeypatch.setattr(churn, "candidates", lambda: small)
+    monkeypatch.setattr(churn, "BOOTSTRAPS", 20)
+
+
+def test_test_data_cannot_influence_model_or_threshold(simulated, quick):
+    """Changing everything after the validation window must not change any choice."""
     one = churn.train_and_evaluate(simulated).metrics
 
     end = pd.Timestamp(churn.VALIDATION_CUTOFF) + pd.Timedelta(days=CHURN_PRIMARY_HORIZON)
@@ -130,8 +136,7 @@ def test_test_data_cannot_influence_model_or_threshold(simulated, monkeypatch):
     assert one["test"] != two["test"]
 
 
-def test_scores_cover_recent_customers(simulated, monkeypatch):
-    monkeypatch.setattr(churn, "BOOTSTRAPS", 20)
+def test_scores_cover_recent_customers(simulated, quick):
     result = churn.train_and_evaluate(simulated)
     assert result.scores["churn_probability"].between(0, 1).all()
     assert (result.scores["scored_on"] == pd.Timestamp("2011-12-10")).all()

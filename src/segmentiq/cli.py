@@ -21,6 +21,7 @@ from segmentiq.analytics import (
     render_analytics_report,
     run_queries,
 )
+from segmentiq.bi import expected_values, export_tables
 from segmentiq.churn import train_and_evaluate
 from segmentiq.churn_report import render_churn_report
 from segmentiq.churn_report import write_charts as write_churn_charts
@@ -49,6 +50,7 @@ STEPS = (
     "segment",
     "cohorts",
     "churn",
+    "export",
 )
 
 
@@ -174,6 +176,19 @@ def churn(data_dir: Path, report_dir: Path) -> None:
     write_text(report_dir / "churn_model_report.md", render_churn_report(result.metrics))
 
 
+def export(data_dir: Path) -> None:
+    """Write the Power BI tables and the values its measures should show."""
+    folder = data_dir / "processed" / "powerbi"
+    scores = pd.read_parquet(data_dir / "processed" / "customer_churn_scores.parquet")
+    with connect() as conn:
+        counts = export_tables(conn, scores, folder)
+        expected = expected_values(conn)
+    for name, rows in counts.items():
+        print(f"Wrote {folder / name}.csv: {rows:,} rows")
+    text = json.dumps({"rows": counts, "measures": expected}, indent=2) + "\n"
+    write_text(Path("dashboards/power_bi/expected_values.json"), text)
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="segmentiq-data", description=__doc__)
     parser.add_argument(
@@ -204,6 +219,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         cohorts(args.data_dir, args.report_dir, args.sql_dir)
     if args.step in ("churn", "all"):
         churn(args.data_dir, args.report_dir)
+    if args.step in ("export", "all"):
+        export(args.data_dir)
 
 
 if __name__ == "__main__":

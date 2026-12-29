@@ -10,6 +10,7 @@ import uuid
 from decimal import Decimal
 from pathlib import Path
 
+import pandas as pd
 import psycopg
 import pytest
 from psycopg import sql
@@ -21,6 +22,7 @@ from segmentiq.analytics import (
     render_analytics_report,
     run_queries,
 )
+from segmentiq.bi import expected_values, export_tables
 from segmentiq.cohorts import cohort_retention
 from segmentiq.database import LoadError, load_transactions
 from segmentiq.profiling import build_profile, customer_orders
@@ -304,6 +306,24 @@ def test_cohorts_in_sql_match_python(conn, load, row, last):
     retention = cohort_retention(customer_orders(df), df["invoice_date"].max().normalize())
     assert compare_cohorts(conn, retention)
     assert retention["month_number"].max() == (5 if last.startswith("2010-06-30") else 4)
+
+
+def test_power_bi_export_is_a_consistent_star(conn, load, sample, tmp_path):
+    load(*sample)
+    scores = pd.DataFrame(
+        {"churn_probability": [0.25], "is_flagged": [False]},
+        index=pd.Index(["14000"], name="customer_id"),
+    )
+    counts = export_tables(conn, scores, tmp_path / "bi")
+    customers = pd.read_csv(tmp_path / "bi" / "dim_customer.csv", dtype=str, index_col=0)
+    fact = pd.read_csv(tmp_path / "bi" / "fact_sales.csv")
+
+    assert counts["dim_customer"] == 3
+    assert customers["segment"]["Unknown"] == "No customer ID"
+    assert customers["churn_probability"]["14000"] == "0.25"
+    assert fact.loc[fact["value_component"] == "gross_product_sale", "amount"].sum() == 56
+    assert expected_values(conn)["Net Product Sales"] == 37
+    assert expected_values(conn)["Orders"] == 4
 
 
 @pytest.mark.parametrize(

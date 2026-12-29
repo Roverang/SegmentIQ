@@ -1,0 +1,21 @@
+{
+  "rows": {
+    "dim_date": 761,
+    "dim_product": 5131,
+    "dim_country": 43,
+    "dim_customer": 5943,
+    "fact_sales": 1015517,
+    "fact_cohort": 300
+  },
+  "measures": {
+    "Gross Product Sales": 19700954.46,
+    "Net Product Sales": 18981261.52,
+    "Cancellations (inferred)": 346262.84,
+    "Returns (inferred)": 309734.67,
+    "Non-product Charges": 76114.68,
+    "Orders": 39516.0,
+    "Average Order Value": 498.56,
+    "Customers": 5852.0,
+    "Returning Customers": 4234.0
+  }
+}

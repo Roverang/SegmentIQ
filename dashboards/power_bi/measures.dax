@@ -1,0 +1,82 @@
+// SegmentIQ measures. Create each one in the fact_sales table (Modeling > New measure).
+// "Inferred" means the split comes from timing. UCI does not confirm returns.
+
+Gross Product Sales =
+CALCULATE ( SUM ( fact_sales[amount] ), fact_sales[value_component] = "gross_product_sale" )
+
+Cancellations (inferred) =
+- CALCULATE ( SUM ( fact_sales[amount] ), fact_sales[value_component] = "product_cancellation" )
+
+Returns (inferred) =
+- CALCULATE ( SUM ( fact_sales[amount] ), fact_sales[value_component] = "product_return" )
+
+Unlinked Reversals =
+- CALCULATE ( SUM ( fact_sales[amount] ), fact_sales[value_component] = "product_reversal_unlinked" )
+
+All Reversals =
+[Cancellations (inferred)] + [Returns (inferred)] + [Unlinked Reversals]
+
+Net Product Sales =
+[Gross Product Sales] - [All Reversals]
+
+Reversal Rate =
+DIVIDE ( [All Reversals], [Gross Product Sales] )
+
+Non-product Charges =
+CALCULATE ( SUM ( fact_sales[amount] ), fact_sales[value_component] = "non_product_charge" )
+
+Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_sales[invoice_no] ),
+    fact_sales[value_component] = "gross_product_sale"
+)
+
+Average Order Value =
+DIVIDE ( [Gross Product Sales], [Orders] )
+
+Customers =
+CALCULATE (
+    DISTINCTCOUNT ( fact_sales[customer_id] ),
+    fact_sales[value_component] = "gross_product_sale",
+    KEEPFILTERS ( fact_sales[customer_id] <> "Unknown" )
+)
+
+// Customers with more than one order in the selected period
+Returning Customers =
+COUNTROWS (
+    FILTER (
+        CALCULATETABLE (
+            VALUES ( fact_sales[customer_id] ),
+            KEEPFILTERS ( fact_sales[customer_id] <> "Unknown" )
+        ),
+        [Orders] > 1
+    )
+)
+
+Returning Customer Share =
+DIVIDE ( [Returning Customers], [Customers] )
+
+// Blank unless the selection is one complete month and the month before it is complete too
+Net Sales Change vs Previous Month =
+VAR Previous = CALCULATE ( [Net Product Sales], PREVIOUSMONTH ( dim_date[date] ) )
+RETURN
+    IF (
+        HASONEVALUE ( dim_date[month_key] ) && SELECTEDVALUE ( dim_date[is_complete_month] ),
+        DIVIDE ( [Net Product Sales] - Previous, Previous )
+    )
+
+// Use with fact_cohort[month_number]. Only fully observed months are in the table.
+Retention Rate =
+DIVIDE ( SUM ( fact_cohort[active_customers] ), SUM ( fact_cohort[cohort_size] ) )
+
+Scored Customers =
+CALCULATE ( COUNTROWS ( dim_customer ), NOT ISBLANK ( dim_customer[churn_probability] ) )
+
+Flagged Customers =
+CALCULATE ( COUNTROWS ( dim_customer ), dim_customer[is_flagged] = TRUE () )
+
+Average Churn Probability =
+AVERAGE ( dim_customer[churn_probability] )
+
+Past Net Sales of Flagged Customers =
+CALCULATE ( SUM ( dim_customer[monetary] ), dim_customer[is_flagged] = TRUE () )

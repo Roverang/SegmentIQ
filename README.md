@@ -2,7 +2,7 @@
 
 A customer intelligence and predictive analytics platform.
 
-**Status:** Phase 05, churn prediction. No dashboards yet.
+**Status:** Phase 06, Power BI data model. No report file is included.
 
 ## Setup
 
@@ -31,7 +31,8 @@ segmentiq-data all
 This downloads [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from
 UCI, checks its SHA-256, combines both worksheets, writes the quality report, loads PostgreSQL and
 runs the KPI queries. The steps can also be run one at a time with `download`, `build`, `report`,
-`load`, `analyze`, `segment`, `cohorts` and `churn`. Those from `load` to `cohorts` need a database: see [database setup](docs/database.md).
+`load`, `analyze`, `segment`, `cohorts`, `churn` and `export`. All from `load` on, except `churn`, need a
+database: see [database setup](docs/database.md).
 
 - [Data quality and feasibility report](reports/data_quality_report.md)
 - [Data dictionary](docs/data_dictionary.md)
@@ -44,6 +45,7 @@ runs the KPI queries. The steps can also be run one at a time with `download`, `
 - [RFM segmentation report](reports/rfm_segmentation_report.md)
 - [Cohort and retention report](reports/cohort_retention_report.md)
 - [Churn model report](reports/churn_model_report.md)
+- [Power BI setup](dashboards/power_bi/README.md)
 - [Technical decisions](docs/decisions.md)
 
 ## Development
@@ -66,7 +68,7 @@ ruff format --check .
 | `sql/` | SQL queries and schema definitions |
 | `notebooks/` | Exploratory notebooks |
 | `data/raw/`, `data/processed/` | Local datasets, not committed |
-| `dashboards/` | Dashboard sources |
+| `dashboards/` | Power BI import queries, measures and layouts |
 | `reports/` | Generated reports and figures |
 | `docs/` | Project documentation |
 | `scripts/` | Command-line and utility scripts |
