@@ -48,3 +48,8 @@ select = [
     "UP",  # pyupgrade
     "SIM", # flake8-simplify
 ]
+
+[tool.ruff.lint.per-file-ignores]
+# These modules hold long lines of report text.
+"src/segmentiq/reporting.py" = ["E501"]
+"src/segmentiq/rfm.py" = ["E501"]

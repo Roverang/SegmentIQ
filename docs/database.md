@@ -6,7 +6,7 @@
 | --- | --- |
 | `staging` | Every source row unchanged (`transaction_line`), file provenance (`source_file`), the load history (`load_run`) and a view of the rows left out of `core` (`sheet_overlap`) |
 | `core` | Unique records: `customer`, `product`, `invoice`, `invoice_line` |
-| `analytics` | Views used by the KPI queries: `product_order`, `line_value` |
+| `analytics` | Views: `product_order`, `line_value`, `customer_rfm` |
 
 `sql/schema.sql` and `sql/views.sql` define them. Main design choices:
 
@@ -52,9 +52,10 @@ log. The load reads the file in batches and does not need much memory.
 ## Run
 
 ```bash
-segmentiq-data all       # download, build, report, load, analyze
+segmentiq-data all       # every step in order
 segmentiq-data load      # only load PostgreSQL
 segmentiq-data analyze   # only reconcile and write the SQL report
+segmentiq-data segment   # only segment customers and compare SQL with Python
 ```
 
 `load` replaces the contents in one transaction:

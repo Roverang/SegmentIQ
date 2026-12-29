@@ -14,10 +14,11 @@ from segmentiq.acquisition import (
     download_dataset,
     verify_checksum,
 )
-from segmentiq.analytics import reconcile, render_analytics_report, run_queries
-from segmentiq.database import connect, load_transactions
+from segmentiq.analytics import compare_rfm, reconcile, render_analytics_report, run_queries
+from segmentiq.database import apply_schema, connect, load_transactions
 from segmentiq.profiling import build_profile
 from segmentiq.reporting import render_report
+from segmentiq.rfm import customer_rfm, render_rfm_report, summarize_rfm
 from segmentiq.transactions import classify_transactions, read_workbook
 
 PROCESSED_NAME = "transactions.parquet"
@@ -65,6 +66,7 @@ def analyze(report_dir: Path, sql_dir: Path) -> None:
     """Write the SQL report, and fail when the database does not match the profile."""
     profile = json.loads((report_dir / PROFILE_NAME).read_text(encoding="utf-8"))
     with connect() as conn:
+        apply_schema(conn, sql_dir)
         checks = reconcile(conn, profile)
         major_version = str(conn.info.server_version // 10000)
         text = render_analytics_report(run_queries(conn, sql_dir), checks, major_version)
@@ -79,13 +81,51 @@ def analyze(report_dir: Path, sql_dir: Path) -> None:
     print(f"All {len(checks)} reconciliation checks match")
 
 
+def read_processed(data_dir: Path) -> pd.DataFrame:
+    """Read only the columns that the customer analyses need, to save memory."""
+    columns = [
+        "invoice",
+        "customer_id",
+        "country",
+        "stock_code",
+        "quantity",
+        "invoice_date",
+        "line_total",
+        "record_class",
+        "value_component",
+        "is_missing_customer",
+        "is_sheet_overlap",
+    ]
+    return pd.read_parquet(data_dir / "processed" / PROCESSED_NAME, columns=columns)
+
+
+def write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    print(f"Wrote {path}")
+
+
+def segment(data_dir: Path, report_dir: Path, sql_dir: Path) -> None:
+    """Segment customers in Python, and fail when PostgreSQL gives a different result."""
+    df = read_processed(data_dir)
+    rfm = customer_rfm(df)
+    with connect() as conn:
+        apply_schema(conn, sql_dir)
+        different = compare_rfm(conn, rfm)
+    if different:
+        raise SystemExit(f"{len(different)} customers differ from SQL, first: {different[:5]}")
+    print(f"All {len(rfm):,} customers match PostgreSQL")
+    rfm.to_parquet(data_dir / "processed" / "customer_rfm.parquet")
+    write_text(report_dir / "rfm_segmentation_report.md", render_rfm_report(summarize_rfm(df, rfm)))
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="segmentiq-data", description=__doc__)
     parser.add_argument(
         "step",
-        choices=["download", "build", "report", "load", "analyze", "all"],
+        choices=["download", "build", "report", "load", "analyze", "segment", "all"],
         help="download the workbook, build the processed file, write the quality report, load "
-        "PostgreSQL, run the SQL analytics, or do everything in that order",
+        "PostgreSQL, run the SQL analytics, segment customers, or do everything in that order",
     )
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--report-dir", type=Path, default=Path("reports"))
@@ -104,6 +144,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         load(args.data_dir, args.sql_dir, force=args.force)
     if args.step in ("analyze", "all"):
         analyze(args.report_dir, args.sql_dir)
+    if args.step in ("segment", "all"):
+        segment(args.data_dir, args.report_dir, args.sql_dir)
 
 
 if __name__ == "__main__":

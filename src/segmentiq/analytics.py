@@ -6,6 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import psycopg
 
 QUERY_TITLES = {
@@ -17,6 +18,7 @@ QUERY_TITLES = {
     "06_product_performance": "Product performance (top 20 by net sales)",
     "07_country_performance": "Country performance",
     "08_reversal_rates": "Cancellation and return rates",
+    "09_rfm_segments": "RFM segments",
 }
 
 HEADLINE_CHECKS = {
@@ -197,6 +199,32 @@ def reconcile(conn: psycopg.Connection, profile: dict[str, Any]) -> list[Check]:
             add(f"{expected['month']}: {label}", expected[label], actual)
     add("Months missing from the profile", 0, len(monthly))
     return checks
+
+
+def compare_rfm(conn: psycopg.Connection, rfm: pd.DataFrame) -> list[str]:
+    """Return the customers whose RFM row differs between PostgreSQL and Python."""
+    columns = [
+        "first_order_date",
+        "last_order_date",
+        "recency_days",
+        "frequency",
+        "monetary",
+        "gross_product_sales",
+        "r_score",
+        "f_score",
+        "m_score",
+        "segment",
+    ]
+    query = f"SELECT customer_id, {', '.join(columns)} FROM analytics.customer_rfm"
+    in_sql = {row[0]: row[1:] for row in conn.execute(query)}
+    in_python = {}
+    for row in rfm[columns].itertuples():
+        first, last, *numbers, segment = row[1:]
+        # str() turns the rounded float back into the exact three-decimal amount.
+        exact = [Decimal(str(value)) for value in numbers]
+        in_python[row.Index] = (first.date(), last.date(), *exact, segment)
+    customers = in_sql.keys() | in_python.keys()
+    return sorted(c for c in customers if in_sql.get(c) != in_python.get(c))
 
 
 def _cell(column: str, value: Any) -> str:

@@ -14,9 +14,10 @@ import psycopg
 import pytest
 from psycopg import sql
 
-from segmentiq.analytics import reconcile, render_analytics_report, run_queries
+from segmentiq.analytics import compare_rfm, reconcile, render_analytics_report, run_queries
 from segmentiq.database import LoadError, load_transactions
 from segmentiq.profiling import build_profile
+from segmentiq.rfm import customer_rfm
 from segmentiq.transactions import classify_transactions, read_workbook
 
 SERVER = os.environ.get("SEGMENTIQ_TEST_DATABASE_URL")
@@ -260,6 +261,27 @@ def test_reconciliation_passes_and_detects_changes(conn, load, sample):
     conn.execute("UPDATE core.invoice_line SET unit_price = 2.01 WHERE source_row = 2")
     failed = {c.name for c in reconcile(conn, profile) if not c.matches}
     assert {"Gross product sales", "Net product sales", "2010-01: value"} <= failed
+
+
+def test_rfm_in_sql_matches_python(conn, load, sample, row):
+    first, second = sample
+    for i in range(12):  # ties in every metric, and prices with three decimals
+        first.append(
+            row(
+                invoice=510000 + i,
+                customer_id=15000 + i % 7,
+                quantity=1 + i % 3,
+                price=0.125,
+                date=f"2010-0{1 + i % 4}-15 10:00",
+            )
+        )
+    _, df = load(first, second)
+    rfm = customer_rfm(df)
+    assert len(rfm) == 9
+    assert compare_rfm(conn, rfm) == []
+
+    rfm.loc["13085", "monetary"] += 0.001
+    assert compare_rfm(conn, rfm) == ["13085"]
 
 
 @pytest.mark.parametrize(

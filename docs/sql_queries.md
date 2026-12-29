@@ -21,6 +21,7 @@ The queries are in `sql/queries/`. Results are in the
 | `08_reversal_rates` | Value rate | Reversed value / gross product sales |
 | | Line rate | Reversed lines / product sale lines |
 | | Invoices per order rate | Invoices with a reversal / orders |
+| `09_rfm_segments` | RFM segments | Rules in the [segmentation report](../reports/rfm_segmentation_report.md) |
 
 An **order** is an invoice with at least one product sale line. Fees, cancellations and free items do
 not make an order.

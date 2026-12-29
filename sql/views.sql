@@ -61,3 +61,62 @@ SELECT
         AS accounting_adjustments
 FROM core.invoice_line AS l
 JOIN core.invoice AS i USING (invoice_no);
+
+-- RFM per customer with at least one order, as of the day after the last transaction.
+-- Monetary value is net of reversals. Scores run from 1 (lowest fifth) to 5, and equal values always
+-- get the same score, because rank() gives ties the same rank. segmentiq.rfm does the same in Python.
+CREATE OR REPLACE VIEW analytics.customer_rfm AS
+WITH snapshot AS (
+    SELECT max(line_at)::date + 1 AS snapshot_date FROM core.invoice_line
+),
+ordered AS (
+    SELECT
+        customer_id,
+        count(*)                 AS frequency,
+        min(ordered_at)::date    AS first_order_date,
+        max(ordered_at)::date    AS last_order_date,
+        sum(gross_product_sales) AS gross_product_sales
+    FROM analytics.product_order
+    WHERE customer_id IS NOT NULL
+    GROUP BY customer_id
+),
+net AS (
+    SELECT customer_id, sum(net_product_sales) AS monetary
+    FROM analytics.line_value
+    WHERE customer_id IS NOT NULL
+    GROUP BY customer_id
+),
+metric AS (
+    SELECT
+        o.customer_id,
+        o.first_order_date,
+        o.last_order_date,
+        s.snapshot_date - o.last_order_date AS recency_days,
+        o.frequency,
+        n.monetary,
+        o.gross_product_sales
+    FROM ordered AS o
+    JOIN net AS n USING (customer_id)
+    CROSS JOIN snapshot AS s
+),
+scored AS (
+    SELECT
+        m.*,
+        (1 + 5 * (rank() OVER (ORDER BY recency_days DESC) - 1) / count(*) OVER ())::integer
+            AS r_score,
+        (1 + 5 * (rank() OVER (ORDER BY frequency) - 1) / count(*) OVER ())::integer AS f_score,
+        (1 + 5 * (rank() OVER (ORDER BY monetary) - 1) / count(*) OVER ())::integer AS m_score
+    FROM metric AS m
+)
+SELECT
+    scored.*,
+    CASE
+        WHEN frequency = 1 AND r_score >= 4 THEN 'New'
+        WHEN frequency = 1 THEN 'One-time'
+        WHEN r_score >= 4 AND f_score >= 4 AND m_score >= 4 THEN 'Champions'
+        WHEN r_score >= 3 AND f_score >= 4 THEN 'Loyal'
+        WHEN f_score >= 4 THEN 'At risk'
+        WHEN r_score >= 3 THEN 'Developing'
+        ELSE 'Hibernating'
+    END AS segment
+FROM scored;

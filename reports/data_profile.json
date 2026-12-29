@@ -32,42 +32,42 @@
   "record_classes": {
     "sheet_overlap": {
       "rows": 22523,
-      "share": 0.0211,
+      "share": 0.02110138,
       "value": 377488.45
     },
     "accounting_adjustment": {
       "rows": 6,
-      "share": 0.0,
+      "share": 5.62e-06,
       "value": -147614.08
     },
     "cancellation": {
       "rows": 19165,
-      "share": 0.018,
+      "share": 0.01795533,
       "value": -1465303.66
     },
     "non_product": {
       "rows": 4616,
-      "share": 0.0043,
+      "share": 0.00432464,
       "value": 821725.4
     },
     "non_positive_quantity": {
       "rows": 3391,
-      "share": 0.0032,
+      "share": 0.00317696,
       "value": 0.0
     },
     "non_positive_price": {
       "rows": 2582,
-      "share": 0.0024,
+      "share": 0.00241903,
       "value": 0.0
     },
     "anonymous_sale": {
       "rows": 226882,
-      "share": 0.2126,
+      "share": 0.21256152,
       "value": 2576013.46
     },
     "customer_sale": {
       "rows": 788206,
-      "share": 0.7385,
+      "share": 0.73845551,
       "value": 17124941.0
     }
   },
@@ -196,7 +196,7 @@
       },
       "description": {
         "rows": 4275,
-        "share": 0.0041
+        "share": 0.0040915
       },
       "quantity": {
         "rows": 0,
@@ -212,7 +212,7 @@
       },
       "customer_id": {
         "rows": 235287,
-        "share": 0.2252
+        "share": 0.22518778
       },
       "country": {
         "rows": 0,
@@ -221,20 +221,20 @@
     },
     "repeated_lines": {
       "rows": 11812,
-      "share": 0.0113,
+      "share": 0.01130499,
       "customer_sale_rows": 11610,
       "sales_value": 57092.82
     },
     "cancellations": {
       "rows": 19165,
-      "share": 0.0183,
+      "share": 0.01834238,
       "invoices": 8292,
       "value": -1465303.66,
       "positive_quantity_rows": 1,
       "missing_customer_rows": 719,
       "matchable_rows": 17642,
       "matched_rows": 15206,
-      "matched_share": 0.8619
+      "matched_share": 0.86192042
     },
     "quantity": {
       "zero_rows": 0,
@@ -256,12 +256,12 @@
     },
     "customer_id": {
       "missing_rows": 235287,
-      "missing_share": 0.2252,
+      "missing_share": 0.22518778,
       "malformed_rows": 0,
       "distinct": 5942,
       "in_multiple_countries": 13,
       "invoices_with_several_customers": 0,
-      "anonymous_sales_value_share": 0.1308
+      "anonymous_sales_value_share": 0.13075577
     },
     "other": {
       "invoices": 53628,
@@ -272,16 +272,16 @@
       "stock_codes_with_several_descriptions": 1190,
       "countries": 43,
       "unspecified_country_rows": 756,
-      "uk_row_share": 0.9188
+      "uk_row_share": 0.91877766
     }
   },
   "repeat_purchases": {
     "customers": 5852,
     "orders": 36594,
     "customers_with_repeat_order": 4234,
-    "repeat_order_share": 0.7235,
+    "repeat_order_share": 0.72351333,
     "customers_with_repeat_day": 4179,
-    "repeat_day_share": 0.7141,
+    "repeat_day_share": 0.71411483,
     "orders_per_customer": {
       "p10": 1.0,
       "p25": 1.0,
@@ -301,10 +301,10 @@
       "p95": 221.0
     },
     "interval_share_within_days": {
-      "30": 0.4905,
-      "60": 0.7084,
-      "90": 0.806,
-      "180": 0.9274
+      "30": 0.49045364,
+      "60": 0.70842892,
+      "90": 0.80596463,
+      "180": 0.92736624
     },
     "interval_mean_days": 59.29,
     "median_customer_interval_days": {
@@ -340,105 +340,105 @@
       "horizon_days": 30,
       "customers": 4239,
       "inactive": 3431,
-      "inactive_share": 0.8094
+      "inactive_share": 0.80938901
     },
     {
       "cutoff": "2010-12-01",
       "horizon_days": 60,
       "customers": 4239,
       "inactive": 3109,
-      "inactive_share": 0.7334
+      "inactive_share": 0.7334277
     },
     {
       "cutoff": "2010-12-01",
       "horizon_days": 90,
       "customers": 4239,
       "inactive": 2832,
-      "inactive_share": 0.6681
+      "inactive_share": 0.66808209
     },
     {
       "cutoff": "2010-12-01",
       "horizon_days": 180,
       "customers": 4239,
       "inactive": 2199,
-      "inactive_share": 0.5188
+      "inactive_share": 0.51875442
     },
     {
       "cutoff": "2011-03-01",
       "horizon_days": 30,
       "customers": 4260,
       "inactive": 3505,
-      "inactive_share": 0.8228
+      "inactive_share": 0.82276995
     },
     {
       "cutoff": "2011-03-01",
       "horizon_days": 60,
       "customers": 4260,
       "inactive": 3029,
-      "inactive_share": 0.711
+      "inactive_share": 0.71103286
     },
     {
       "cutoff": "2011-03-01",
       "horizon_days": 90,
       "customers": 4260,
       "inactive": 2689,
-      "inactive_share": 0.6312
+      "inactive_share": 0.63122066
     },
     {
       "cutoff": "2011-03-01",
       "horizon_days": 180,
       "customers": 4260,
       "inactive": 2194,
-      "inactive_share": 0.515
+      "inactive_share": 0.51502347
     },
     {
       "cutoff": "2011-06-01",
       "horizon_days": 30,
       "customers": 4324,
       "inactive": 3456,
-      "inactive_share": 0.7993
+      "inactive_share": 0.79925994
     },
     {
       "cutoff": "2011-06-01",
       "horizon_days": 60,
       "customers": 4324,
       "inactive": 2996,
-      "inactive_share": 0.6929
+      "inactive_share": 0.69287697
     },
     {
       "cutoff": "2011-06-01",
       "horizon_days": 90,
       "customers": 4324,
       "inactive": 2740,
-      "inactive_share": 0.6337
+      "inactive_share": 0.63367253
     },
     {
       "cutoff": "2011-06-01",
       "horizon_days": 180,
       "customers": 4324,
       "inactive": 1880,
-      "inactive_share": 0.4348
+      "inactive_share": 0.43478261
     },
     {
       "cutoff": "2011-09-01",
       "horizon_days": 30,
       "customers": 4324,
       "inactive": 3281,
-      "inactive_share": 0.7588
+      "inactive_share": 0.75878816
     },
     {
       "cutoff": "2011-09-01",
       "horizon_days": 60,
       "customers": 4324,
       "inactive": 2681,
-      "inactive_share": 0.62
+      "inactive_share": 0.62002775
     },
     {
       "cutoff": "2011-09-01",
       "horizon_days": 90,
       "customers": 4324,
       "inactive": 2182,
-      "inactive_share": 0.5046
+      "inactive_share": 0.50462535
     }
   ],
   "rfm": {
@@ -488,45 +488,45 @@
         2898.32
       ]
     },
-    "single_order_share": 0.2765,
-    "top_1_percent_value_share": 0.3201,
-    "top_10_percent_value_share": 0.6378,
-    "top_20_percent_value_share": 0.7708
+    "single_order_share": 0.27648667,
+    "top_1_percent_value_share": 0.3200846,
+    "top_10_percent_value_share": 0.63776453,
+    "top_20_percent_value_share": 0.7708491
   },
   "cohorts": [
     {
       "cohort": "2009-12",
       "customers": 951,
       "retention": {
-        "1": 0.3502,
-        "2": 0.3333,
-        "3": 0.4248,
-        "6": 0.3764,
-        "9": 0.3617,
-        "12": 0.3764
+        "1": 0.35015773,
+        "2": 0.33333333,
+        "3": 0.42481598,
+        "6": 0.37644585,
+        "9": 0.3617245,
+        "12": 0.37644585
       }
     },
     {
       "cohort": "2010-01",
       "customers": 368,
       "retention": {
-        "1": 0.2147,
-        "2": 0.3207,
-        "3": 0.3152,
-        "6": 0.269,
-        "9": 0.3261,
-        "12": 0.2283
+        "1": 0.21467391,
+        "2": 0.32065217,
+        "3": 0.31521739,
+        "6": 0.26902174,
+        "9": 0.32608696,
+        "12": 0.22826087
       }
     },
     {
       "cohort": "2010-02",
       "customers": 375,
       "retention": {
-        "1": 0.2347,
-        "2": 0.2267,
-        "3": 0.2933,
+        "1": 0.23466667,
+        "2": 0.22666667,
+        "3": 0.29333333,
         "6": 0.192,
-        "9": 0.2773,
+        "9": 0.27733333,
         "12": 0.152
       }
     },
@@ -534,95 +534,95 @@
       "cohort": "2010-03",
       "customers": 441,
       "retention": {
-        "1": 0.1905,
-        "2": 0.2313,
-        "3": 0.2426,
-        "6": 0.2472,
-        "9": 0.1088,
-        "12": 0.1995
+        "1": 0.19047619,
+        "2": 0.23129252,
+        "3": 0.24263039,
+        "6": 0.24716553,
+        "9": 0.10884354,
+        "12": 0.19954649
       }
     },
     {
       "cohort": "2010-04",
       "customers": 294,
       "retention": {
-        "1": 0.1905,
-        "2": 0.1905,
-        "3": 0.1599,
-        "6": 0.2755,
-        "9": 0.1088,
-        "12": 0.1429
+        "1": 0.19047619,
+        "2": 0.19047619,
+        "3": 0.15986395,
+        "6": 0.2755102,
+        "9": 0.10884354,
+        "12": 0.14285714
       }
     },
     {
       "cohort": "2010-05",
       "customers": 255,
       "retention": {
-        "1": 0.1569,
-        "2": 0.1686,
-        "3": 0.1765,
-        "6": 0.2118,
-        "9": 0.0824,
-        "12": 0.1529
+        "1": 0.15686275,
+        "2": 0.16862745,
+        "3": 0.17647059,
+        "6": 0.21176471,
+        "9": 0.08235294,
+        "12": 0.15294118
       }
     },
     {
       "cohort": "2010-06",
       "customers": 267,
       "retention": {
-        "1": 0.176,
-        "2": 0.1873,
-        "3": 0.206,
-        "6": 0.1273,
-        "9": 0.1124,
-        "12": 0.1498
+        "1": 0.17602996,
+        "2": 0.18726592,
+        "3": 0.20599251,
+        "6": 0.12734082,
+        "9": 0.11235955,
+        "12": 0.14981273
       }
     },
     {
       "cohort": "2010-07",
       "customers": 185,
       "retention": {
-        "1": 0.1568,
-        "2": 0.1838,
-        "3": 0.2973,
-        "6": 0.1135,
-        "9": 0.1135,
-        "12": 0.1297
+        "1": 0.15675676,
+        "2": 0.18378378,
+        "3": 0.2972973,
+        "6": 0.11351351,
+        "9": 0.11351351,
+        "12": 0.12972973
       }
     },
     {
       "cohort": "2010-08",
       "customers": 163,
       "retention": {
-        "1": 0.1963,
-        "2": 0.2883,
-        "3": 0.3252,
-        "6": 0.0982,
-        "9": 0.1288,
-        "12": 0.1472
+        "1": 0.19631902,
+        "2": 0.28834356,
+        "3": 0.32515337,
+        "6": 0.09815951,
+        "9": 0.12883436,
+        "12": 0.14723926
       }
     },
     {
       "cohort": "2010-09",
       "customers": 239,
       "retention": {
-        "1": 0.2301,
-        "2": 0.2343,
-        "3": 0.1297,
-        "6": 0.1381,
-        "9": 0.1297,
-        "12": 0.2259
+        "1": 0.23012552,
+        "2": 0.23430962,
+        "3": 0.12970711,
+        "6": 0.13807531,
+        "9": 0.12970711,
+        "12": 0.22594142
       }
     },
     {
       "cohort": "2010-10",
       "customers": 375,
       "retention": {
-        "1": 0.2587,
-        "2": 0.1467,
-        "3": 0.1253,
-        "6": 0.1307,
-        "9": 0.0933,
+        "1": 0.25866667,
+        "2": 0.14666667,
+        "3": 0.12533333,
+        "6": 0.13066667,
+        "9": 0.09333333,
         "12": 0.192
       }
     },
@@ -630,23 +630,23 @@
       "cohort": "2010-11",
       "customers": 326,
       "retention": {
-        "1": 0.1748,
-        "2": 0.0951,
-        "3": 0.0951,
-        "6": 0.1288,
-        "9": 0.092,
-        "12": 0.2515
+        "1": 0.17484663,
+        "2": 0.09509202,
+        "3": 0.09509202,
+        "6": 0.12883436,
+        "9": 0.09202454,
+        "12": 0.25153374
       }
     },
     {
       "cohort": "2010-12",
       "customers": 76,
       "retention": {
-        "1": 0.0921,
-        "2": 0.0526,
-        "3": 0.0921,
-        "6": 0.0526,
-        "9": 0.0263,
+        "1": 0.09210526,
+        "2": 0.05263158,
+        "3": 0.09210526,
+        "6": 0.05263158,
+        "9": 0.02631579,
         "12": null
       }
     },
@@ -654,11 +654,11 @@
       "cohort": "2011-01",
       "customers": 72,
       "retention": {
-        "1": 0.1667,
-        "2": 0.2222,
-        "3": 0.1944,
-        "6": 0.1528,
-        "9": 0.2083,
+        "1": 0.16666667,
+        "2": 0.22222222,
+        "3": 0.19444444,
+        "6": 0.15277778,
+        "9": 0.20833333,
         "12": null
       }
     },
@@ -678,10 +678,10 @@
       "cohort": "2011-03",
       "customers": 179,
       "retention": {
-        "1": 0.1788,
-        "2": 0.2179,
-        "3": 0.2011,
-        "6": 0.2067,
+        "1": 0.17877095,
+        "2": 0.21787709,
+        "3": 0.20111732,
+        "6": 0.20670391,
         "9": null,
         "12": null
       }
@@ -690,10 +690,10 @@
       "cohort": "2011-04",
       "customers": 106,
       "retention": {
-        "1": 0.2453,
-        "2": 0.1981,
-        "3": 0.1981,
-        "6": 0.1792,
+        "1": 0.24528302,
+        "2": 0.19811321,
+        "3": 0.19811321,
+        "6": 0.17924528,
         "9": null,
         "12": null
       }
@@ -702,10 +702,10 @@
       "cohort": "2011-05",
       "customers": 111,
       "retention": {
-        "1": 0.2342,
-        "2": 0.2432,
-        "3": 0.1622,
-        "6": 0.2613,
+        "1": 0.23423423,
+        "2": 0.24324324,
+        "3": 0.16216216,
+        "6": 0.26126126,
         "9": null,
         "12": null
       }
@@ -714,9 +714,9 @@
       "cohort": "2011-06",
       "customers": 108,
       "retention": {
-        "1": 0.2315,
-        "2": 0.213,
-        "3": 0.2685,
+        "1": 0.23148148,
+        "2": 0.21296296,
+        "3": 0.26851852,
         "6": null,
         "9": null,
         "12": null
@@ -726,9 +726,9 @@
       "cohort": "2011-07",
       "customers": 101,
       "retention": {
-        "1": 0.2079,
-        "2": 0.297,
-        "3": 0.2772,
+        "1": 0.20792079,
+        "2": 0.2970297,
+        "3": 0.27722772,
         "6": null,
         "9": null,
         "12": null
@@ -738,9 +738,9 @@
       "cohort": "2011-08",
       "customers": 107,
       "retention": {
-        "1": 0.2617,
-        "2": 0.2991,
-        "3": 0.2617,
+        "1": 0.26168224,
+        "2": 0.29906542,
+        "3": 0.26168224,
         "6": null,
         "9": null,
         "12": null
@@ -750,8 +750,8 @@
       "cohort": "2011-09",
       "customers": 188,
       "retention": {
-        "1": 0.2713,
-        "2": 0.3777,
+        "1": 0.2712766,
+        "2": 0.37765957,
         "3": null,
         "6": null,
         "9": null,
@@ -762,7 +762,7 @@
       "cohort": "2011-10",
       "customers": 221,
       "retention": {
-        "1": 0.3167,
+        "1": 0.31674208,
         "2": null,
         "3": null,
         "6": null,

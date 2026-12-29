@@ -22,7 +22,7 @@ QUANTILES = (0.1, 0.25, 0.5, 0.75, 0.9, 0.95)
 
 
 def _share(part: float, whole: float) -> float | None:
-    return round(float(part) / float(whole), 4) if whole else None
+    return round(float(part) / float(whole), 8) if whole else None
 
 
 def _quantiles(values: pd.Series) -> dict[str, float]:

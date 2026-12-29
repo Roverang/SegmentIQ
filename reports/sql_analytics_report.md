@@ -204,3 +204,17 @@ Query: [`08_reversal_rates.sql`](../sql/queries/08_reversal_rates.sql)
 | return (inferred) | 13,700 | 1.4% | 6,091 | 15.4% | 309,734.67 | 1.6% |
 | unlinked | 2,768 | 0.3% | 1,462 | 3.7% | 63,695.43 | 0.3% |
 | all reversals | 17,974 | 1.8% | 7,406 | 18.7% | 719,692.94 | 3.6% |
+
+## RFM segments
+
+Query: [`09_rfm_segments.sql`](../sql/queries/09_rfm_segments.sql)
+
+| segment | customers | customer share | median recency days | median orders | median net sales | net product sales | net sales share |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Champions | 1,249 | 21.3% | 16 | 11 | 3,920.16 | 11,255,578.36 | 68.6% |
+| Loyal | 603 | 10.3% | 79 | 7 | 1,915.77 | 1,743,420.38 | 10.6% |
+| Developing | 1,172 | 20.0% | 44 | 3 | 761.27 | 1,181,057.73 | 7.2% |
+| At risk | 289 | 4.9% | 323 | 6 | 1,739.92 | 920,519.95 | 5.6% |
+| Hibernating | 921 | 15.7% | 391 | 2 | 617.05 | 767,573.85 | 4.7% |
+| One-time | 1,383 | 23.6% | 414 | 1 | 224.14 | 466,888.85 | 2.8% |
+| New | 235 | 4.0% | 30 | 1 | 239.41 | 78,261.74 | 0.5% |
