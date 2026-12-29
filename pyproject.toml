@@ -9,6 +9,7 @@ description = "A customer intelligence and predictive analytics platform."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "matplotlib>=3.11,<4",
     "numpy>=2.6,<3",
     "pandas>=3.1,<4",
     "psycopg[binary]>=3.3,<4",
@@ -53,3 +54,4 @@ select = [
 # These modules hold long lines of report text.
 "src/segmentiq/reporting.py" = ["E501"]
 "src/segmentiq/rfm.py" = ["E501"]
+"src/segmentiq/cohorts.py" = ["E501"]

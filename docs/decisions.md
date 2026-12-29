@@ -12,3 +12,6 @@
 | 03 | Score RFM by rank, with equal values sharing a score | Quantile cuts fail or split equal customers arbitrarily, because many customers have one order |
 | 03 | Monetary value is net of reversals | Large cancelled orders would otherwise count as spending |
 | 03 | Compute RFM in SQL and in Python | Each checks the other, for every customer |
+| 04 | Leave out months and windows that are not fully observed | Counting them would make recent cohorts look worse than they are |
+| 04 | Leave the first cohort out of averages | The data starts in December 2009, so that cohort mixes new and existing customers |
+| 04 | Measure repeat purchases on a later day | Orders split over several invoices on one day are not a return visit |

@@ -14,9 +14,16 @@ import psycopg
 import pytest
 from psycopg import sql
 
-from segmentiq.analytics import compare_rfm, reconcile, render_analytics_report, run_queries
+from segmentiq.analytics import (
+    compare_cohorts,
+    compare_rfm,
+    reconcile,
+    render_analytics_report,
+    run_queries,
+)
+from segmentiq.cohorts import cohort_retention
 from segmentiq.database import LoadError, load_transactions
-from segmentiq.profiling import build_profile
+from segmentiq.profiling import build_profile, customer_orders
 from segmentiq.rfm import customer_rfm
 from segmentiq.transactions import classify_transactions, read_workbook
 
@@ -282,6 +289,21 @@ def test_rfm_in_sql_matches_python(conn, load, sample, row):
 
     rfm.loc["13085", "monetary"] += 0.001
     assert compare_rfm(conn, rfm) == ["13085"]
+
+
+@pytest.mark.parametrize("last", ["2010-06-30 09:00", "2010-06-29 09:00"])
+def test_cohorts_in_sql_match_python(conn, load, row, last):
+    dates = ["2010-01-31 23:59", "2010-02-01 00:00", "2010-04-10 10:00", last]
+    rows = [
+        row(invoice=500000 + 10 * i + c, customer_id=14000 + c, date=date)
+        for i, date in enumerate(dates)
+        for c in range(i % 3, 4)
+    ]
+    rows.append(row(invoice=500999, customer_id=None, date="2010-03-10 10:00"))
+    _, df = load(rows)
+    retention = cohort_retention(customer_orders(df), df["invoice_date"].max().normalize())
+    assert compare_cohorts(conn, retention)
+    assert retention["month_number"].max() == (5 if last.startswith("2010-06-30") else 4)
 
 
 @pytest.mark.parametrize(

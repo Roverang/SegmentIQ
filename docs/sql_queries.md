@@ -22,6 +22,7 @@ The queries are in `sql/queries/`. Results are in the
 | | Line rate | Reversed lines / product sale lines |
 | | Invoices per order rate | Invoices with a reversal / orders |
 | `09_rfm_segments` | RFM segments | Rules in the [segmentation report](../reports/rfm_segmentation_report.md) |
+| `10_cohort_retention` | Retention | Customers of a cohort who ordered in a month / cohort size. Only complete months |
 
 An **order** is an invoice with at least one product sale line. Fees, cancellations and free items do
 not make an order.

@@ -6,7 +6,7 @@
 | --- | --- |
 | `staging` | Every source row unchanged (`transaction_line`), file provenance (`source_file`), the load history (`load_run`) and a view of the rows left out of `core` (`sheet_overlap`) |
 | `core` | Unique records: `customer`, `product`, `invoice`, `invoice_line` |
-| `analytics` | Views: `product_order`, `line_value`, `customer_rfm` |
+| `analytics` | Views: `product_order`, `line_value`, `customer_rfm`, `cohort_retention` |
 
 `sql/schema.sql` and `sql/views.sql` define them. Main design choices:
 
@@ -56,6 +56,7 @@ segmentiq-data all       # every step in order
 segmentiq-data load      # only load PostgreSQL
 segmentiq-data analyze   # only reconcile and write the SQL report
 segmentiq-data segment   # only segment customers and compare SQL with Python
+segmentiq-data cohorts   # only analyze cohorts and compare SQL with Python
 ```
 
 `load` replaces the contents in one transaction:

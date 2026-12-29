@@ -19,6 +19,7 @@ QUERY_TITLES = {
     "07_country_performance": "Country performance",
     "08_reversal_rates": "Cancellation and return rates",
     "09_rfm_segments": "RFM segments",
+    "10_cohort_retention": "Average cohort retention",
 }
 
 HEADLINE_CHECKS = {
@@ -225,6 +226,18 @@ def compare_rfm(conn: psycopg.Connection, rfm: pd.DataFrame) -> list[str]:
         in_python[row.Index] = (first.date(), last.date(), *exact, segment)
     customers = in_sql.keys() | in_python.keys()
     return sorted(c for c in customers if in_sql.get(c) != in_python.get(c))
+
+
+def compare_cohorts(conn: psycopg.Connection, retention: pd.DataFrame) -> bool:
+    """Return whether PostgreSQL and Python agree on every cell of the retention table."""
+    in_sql = conn.execute(
+        """
+        SELECT to_char(cohort_month, 'YYYY-MM'), month_number, cohort_size, active_customers
+        FROM analytics.cohort_retention ORDER BY 1, 2
+        """
+    ).fetchall()
+    columns = ["cohort", "month_number", "cohort_size", "active_customers"]
+    return in_sql == list(retention[columns].itertuples(index=False, name=None))
 
 
 def _cell(column: str, value: Any) -> str:

@@ -14,9 +14,23 @@ from segmentiq.acquisition import (
     download_dataset,
     verify_checksum,
 )
-from segmentiq.analytics import compare_rfm, reconcile, render_analytics_report, run_queries
+from segmentiq.analytics import (
+    compare_cohorts,
+    compare_rfm,
+    reconcile,
+    render_analytics_report,
+    run_queries,
+)
+from segmentiq.cohorts import (
+    cohort_retention,
+    render_cohort_report,
+    repeat_purchase,
+    repeat_rates,
+    retention_matrix,
+    write_charts,
+)
 from segmentiq.database import apply_schema, connect, load_transactions
-from segmentiq.profiling import build_profile
+from segmentiq.profiling import build_profile, customer_orders
 from segmentiq.reporting import render_report
 from segmentiq.rfm import customer_rfm, render_rfm_report, summarize_rfm
 from segmentiq.transactions import classify_transactions, read_workbook
@@ -119,13 +133,34 @@ def segment(data_dir: Path, report_dir: Path, sql_dir: Path) -> None:
     write_text(report_dir / "rfm_segmentation_report.md", render_rfm_report(summarize_rfm(df, rfm)))
 
 
+def cohorts(data_dir: Path, report_dir: Path, sql_dir: Path) -> None:
+    """Analyze cohorts in Python, and fail when PostgreSQL gives a different result."""
+    df = read_processed(data_dir)
+    last_day = df["invoice_date"].max().normalize()
+    orders = customer_orders(df)
+    retention = cohort_retention(orders, last_day)
+    with connect() as conn:
+        apply_schema(conn, sql_dir)
+        if not compare_cohorts(conn, retention):
+            raise SystemExit("The retention table differs from SQL")
+    print(f"All {len(retention)} cohort cells match PostgreSQL")
+    repeat = repeat_purchase(orders, last_day)
+    write_charts(retention, repeat_rates(repeat), report_dir / "figures")
+    matrix = retention_matrix(retention).to_csv(float_format="%.4f", lineterminator="\n")
+    write_text(report_dir / "cohort_retention_matrix.csv", matrix)
+    write_text(
+        report_dir / "cohort_retention_report.md", render_cohort_report(retention, repeat, last_day)
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="segmentiq-data", description=__doc__)
     parser.add_argument(
         "step",
-        choices=["download", "build", "report", "load", "analyze", "segment", "all"],
+        choices=["download", "build", "report", "load", "analyze", "segment", "cohorts", "all"],
         help="download the workbook, build the processed file, write the quality report, load "
-        "PostgreSQL, run the SQL analytics, segment customers, or do everything in that order",
+        "PostgreSQL, run the SQL analytics, segment customers, analyze cohorts, or do "
+        "everything in that order",
     )
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--report-dir", type=Path, default=Path("reports"))
@@ -146,6 +181,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         analyze(args.report_dir, args.sql_dir)
     if args.step in ("segment", "all"):
         segment(args.data_dir, args.report_dir, args.sql_dir)
+    if args.step in ("cohorts", "all"):
+        cohorts(args.data_dir, args.report_dir, args.sql_dir)
 
 
 if __name__ == "__main__":

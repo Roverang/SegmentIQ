@@ -120,3 +120,45 @@ SELECT
         ELSE 'Hibernating'
     END AS segment
 FROM scored;
+
+-- Monthly acquisition cohorts: customers by the month of their first order, and how many of them
+-- ordered again in each later month. Months that the data does not fully cover are left out, both as
+-- cohorts and as outcomes. Months without any order are present with zero.
+CREATE OR REPLACE VIEW analytics.cohort_retention AS
+WITH last_line AS (
+    SELECT max(line_at)::date AS day FROM core.invoice_line
+),
+last_complete AS (
+    SELECT (date_trunc('month', day + 1) - interval '1 month')::date AS month FROM last_line
+),
+active AS (
+    SELECT DISTINCT customer_id, date_trunc('month', ordered_at)::date AS month
+    FROM analytics.product_order
+    WHERE customer_id IS NOT NULL
+),
+acquired AS (
+    SELECT customer_id, min(month) AS cohort_month FROM active GROUP BY customer_id
+),
+size AS (
+    SELECT cohort_month, count(*) AS cohort_size FROM acquired GROUP BY cohort_month
+),
+activity AS (
+    SELECT q.cohort_month, a.month, count(*) AS active_customers
+    FROM active AS a
+    JOIN acquired AS q USING (customer_id)
+    GROUP BY q.cohort_month, a.month
+)
+SELECT
+    s.cohort_month,
+    ((extract(year FROM m.month) - extract(year FROM s.cohort_month)) * 12
+        + extract(month FROM m.month) - extract(month FROM s.cohort_month))::integer
+        AS month_number,
+    s.cohort_size,
+    coalesce(a.active_customers, 0) AS active_customers,
+    round(coalesce(a.active_customers, 0)::numeric / s.cohort_size, 6) AS retention_rate
+FROM size AS s
+CROSS JOIN last_complete AS c
+CROSS JOIN LATERAL (
+    SELECT generate_series(s.cohort_month, c.month, interval '1 month')::date AS month
+) AS m
+LEFT JOIN activity AS a ON a.cohort_month = s.cohort_month AND a.month = m.month;
