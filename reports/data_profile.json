@@ -1,0 +1,975 @@
+{
+  "sources": {
+    "sheets": {
+      "Year 2009-2010": {
+        "rows": 525461,
+        "invoices": 28816,
+        "from": "2009-12-01 07:45:00",
+        "to": "2010-12-09 20:01:00"
+      },
+      "Year 2010-2011": {
+        "rows": 541910,
+        "invoices": 25900,
+        "from": "2010-12-01 08:26:00",
+        "to": "2011-12-09 12:50:00"
+      }
+    },
+    "total_rows": 1067371,
+    "overlap": {
+      "rows_flagged": 22523,
+      "invoices": 1088,
+      "window_from": "2010-12-01 08:26:00",
+      "window_to": "2010-12-09 20:01:00",
+      "first_sheet_rows_in_window": 22523,
+      "second_sheet_rows_in_window": 22523,
+      "shared_invoices": 1088,
+      "stacked_gross_product_sales": 20110181.02,
+      "gross_product_sales": 19700954.46,
+      "double_count_avoided": 409226.56
+    },
+    "rows_after_overlap": 1044848
+  },
+  "record_classes": {
+    "sheet_overlap": {
+      "rows": 22523,
+      "share": 0.0211,
+      "value": 377488.45
+    },
+    "accounting_adjustment": {
+      "rows": 6,
+      "share": 0.0,
+      "value": -147614.08
+    },
+    "cancellation": {
+      "rows": 19165,
+      "share": 0.018,
+      "value": -1465303.66
+    },
+    "non_product": {
+      "rows": 4616,
+      "share": 0.0043,
+      "value": 821725.4
+    },
+    "non_positive_quantity": {
+      "rows": 3391,
+      "share": 0.0032,
+      "value": 0.0
+    },
+    "non_positive_price": {
+      "rows": 2582,
+      "share": 0.0024,
+      "value": 0.0
+    },
+    "anonymous_sale": {
+      "rows": 226882,
+      "share": 0.2126,
+      "value": 2576013.46
+    },
+    "customer_sale": {
+      "rows": 788206,
+      "share": 0.7385,
+      "value": 17124941.0
+    }
+  },
+  "sales": {
+    "components": {
+      "sheet_overlap": {
+        "rows": 22523,
+        "value": 377488.45
+      },
+      "accounting_adjustment": {
+        "rows": 6,
+        "value": -147614.08
+      },
+      "non_product_charge": {
+        "rows": 5807,
+        "value": 76114.68
+      },
+      "product_cancellation": {
+        "rows": 1506,
+        "value": -346262.84
+      },
+      "product_return": {
+        "rows": 13700,
+        "value": -309734.67
+      },
+      "product_reversal_unlinked": {
+        "rows": 2768,
+        "value": -63695.43
+      },
+      "no_value": {
+        "rows": 5973,
+        "value": 0.0
+      },
+      "gross_product_sale": {
+        "rows": 1015088,
+        "value": 19700954.46
+      }
+    },
+    "gross_product_sales": 19700954.46,
+    "product_reversals": -719692.94,
+    "net_product_sales": 18981261.52,
+    "all_unique_rows_value": 18909762.12,
+    "non_product_types": {
+      "discount": {
+        "rows": 173,
+        "charged": 397.89,
+        "reversed": -13277.52,
+        "net": -12879.63
+      },
+      "fee": {
+        "rows": 152,
+        "charged": 20987.04,
+        "reversed": -285923.22,
+        "net": -264936.18
+      },
+      "manual": {
+        "rows": 1473,
+        "charged": 349258.92,
+        "reversed": -424628.2,
+        "net": -75369.28
+      },
+      "postage": {
+        "rows": 3789,
+        "charged": 448962.53,
+        "reversed": -15552.02,
+        "net": 433410.51
+      },
+      "sample": {
+        "rows": 102,
+        "charged": 136.85,
+        "reversed": -6137.7,
+        "net": -6000.85
+      },
+      "test": {
+        "rows": 17,
+        "charged": 226.0,
+        "reversed": -22.5,
+        "net": 203.5
+      },
+      "voucher": {
+        "rows": 101,
+        "charged": 1756.17,
+        "reversed": -69.56,
+        "net": 1686.61
+      }
+    }
+  },
+  "deduplication": {
+    "keep_all": {
+      "rows_removed": 0,
+      "gross_product_sales": 19700954.46,
+      "product_reversals": -719692.94,
+      "net_product_sales": 18981261.52,
+      "net_change": 0.0,
+      "net_change_share": 0.0,
+      "orders": 36594
+    },
+    "remove_adjacent": {
+      "rows_removed": 1685,
+      "gross_product_sales": 19690688.42,
+      "product_reversals": -719266.4,
+      "net_product_sales": 18971422.02,
+      "net_change": -9839.5,
+      "net_change_share": -0.00052,
+      "orders": 36594
+    },
+    "remove_all": {
+      "rows_removed": 11812,
+      "gross_product_sales": 19643861.64,
+      "product_reversals": -716462.57,
+      "net_product_sales": 18927399.07,
+      "net_change": -53862.45,
+      "net_change_share": -0.00284,
+      "orders": 36594
+    }
+  },
+  "quality": {
+    "missing": {
+      "invoice": {
+        "rows": 0,
+        "share": 0.0
+      },
+      "stock_code_raw": {
+        "rows": 0,
+        "share": 0.0
+      },
+      "description": {
+        "rows": 4275,
+        "share": 0.0041
+      },
+      "quantity": {
+        "rows": 0,
+        "share": 0.0
+      },
+      "invoice_date": {
+        "rows": 0,
+        "share": 0.0
+      },
+      "price": {
+        "rows": 0,
+        "share": 0.0
+      },
+      "customer_id": {
+        "rows": 235287,
+        "share": 0.2252
+      },
+      "country": {
+        "rows": 0,
+        "share": 0.0
+      }
+    },
+    "repeated_lines": {
+      "rows": 11812,
+      "share": 0.0113,
+      "customer_sale_rows": 11610,
+      "sales_value": 57092.82
+    },
+    "cancellations": {
+      "rows": 19165,
+      "share": 0.0183,
+      "invoices": 8292,
+      "value": -1465303.66,
+      "positive_quantity_rows": 1,
+      "missing_customer_rows": 719,
+      "matchable_rows": 17642,
+      "matched_rows": 15206,
+      "matched_share": 0.8619
+    },
+    "quantity": {
+      "zero_rows": 0,
+      "negative_rows": 22557,
+      "negative_not_cancelled_rows": 3393,
+      "negative_not_cancelled_zero_price": 3393,
+      "negative_not_cancelled_missing_customer": 3393,
+      "min": -80995,
+      "max": 80995
+    },
+    "price": {
+      "zero_rows": 6024,
+      "zero_rows_positive_quantity": 2631,
+      "zero_rows_with_customer": 70,
+      "negative_rows": 5,
+      "min": -53594.36,
+      "max": 38970.0,
+      "max_decimals": 3
+    },
+    "customer_id": {
+      "missing_rows": 235287,
+      "missing_share": 0.2252,
+      "malformed_rows": 0,
+      "distinct": 5942,
+      "in_multiple_countries": 13,
+      "invoices_with_several_customers": 0,
+      "anonymous_sales_value_share": 0.1308
+    },
+    "other": {
+      "invoices": 53628,
+      "malformed_invoice_rows": 0,
+      "invoices_with_several_timestamps": 83,
+      "stock_codes_raw": 5305,
+      "stock_codes": 5131,
+      "stock_codes_with_several_descriptions": 1190,
+      "countries": 43,
+      "unspecified_country_rows": 756,
+      "uk_row_share": 0.9188
+    }
+  },
+  "repeat_purchases": {
+    "customers": 5852,
+    "orders": 36594,
+    "customers_with_repeat_order": 4234,
+    "repeat_order_share": 0.7235,
+    "customers_with_repeat_day": 4179,
+    "repeat_day_share": 0.7141,
+    "orders_per_customer": {
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 3.0,
+      "p75": 7.0,
+      "p90": 13.0,
+      "p95": 20.0
+    },
+    "max_orders": 373,
+    "intervals": 27026,
+    "interval_days": {
+      "p10": 5.0,
+      "p25": 13.0,
+      "p50": 32.0,
+      "p75": 70.0,
+      "p90": 148.0,
+      "p95": 221.0
+    },
+    "interval_share_within_days": {
+      "30": 0.4905,
+      "60": 0.7084,
+      "90": 0.806,
+      "180": 0.9274
+    },
+    "interval_mean_days": 59.29,
+    "median_customer_interval_days": {
+      "p10": 19.0,
+      "p25": 34.0,
+      "p50": 64.0,
+      "p75": 131.0,
+      "p90": 243.2,
+      "p95": 348.1
+    }
+  },
+  "churn_windows": {
+    "observed_from": "2009-12-01 07:45:00",
+    "observed_to": "2011-12-09 12:50:00",
+    "lookback_days": 365,
+    "primary_horizon_days": 90,
+    "sensitivity_horizon_days": 180,
+    "earliest_cutoff": "2010-12-01",
+    "horizons": {
+      "90": {
+        "latest_cutoff": "2011-09-10",
+        "customers_unresolved_at_end": 2885
+      },
+      "180": {
+        "latest_cutoff": "2011-06-12",
+        "customers_unresolved_at_end": 3472
+      }
+    }
+  },
+  "churn": [
+    {
+      "cutoff": "2010-12-01",
+      "horizon_days": 30,
+      "customers": 4239,
+      "inactive": 3431,
+      "inactive_share": 0.8094
+    },
+    {
+      "cutoff": "2010-12-01",
+      "horizon_days": 60,
+      "customers": 4239,
+      "inactive": 3109,
+      "inactive_share": 0.7334
+    },
+    {
+      "cutoff": "2010-12-01",
+      "horizon_days": 90,
+      "customers": 4239,
+      "inactive": 2832,
+      "inactive_share": 0.6681
+    },
+    {
+      "cutoff": "2010-12-01",
+      "horizon_days": 180,
+      "customers": 4239,
+      "inactive": 2199,
+      "inactive_share": 0.5188
+    },
+    {
+      "cutoff": "2011-03-01",
+      "horizon_days": 30,
+      "customers": 4260,
+      "inactive": 3505,
+      "inactive_share": 0.8228
+    },
+    {
+      "cutoff": "2011-03-01",
+      "horizon_days": 60,
+      "customers": 4260,
+      "inactive": 3029,
+      "inactive_share": 0.711
+    },
+    {
+      "cutoff": "2011-03-01",
+      "horizon_days": 90,
+      "customers": 4260,
+      "inactive": 2689,
+      "inactive_share": 0.6312
+    },
+    {
+      "cutoff": "2011-03-01",
+      "horizon_days": 180,
+      "customers": 4260,
+      "inactive": 2194,
+      "inactive_share": 0.515
+    },
+    {
+      "cutoff": "2011-06-01",
+      "horizon_days": 30,
+      "customers": 4324,
+      "inactive": 3456,
+      "inactive_share": 0.7993
+    },
+    {
+      "cutoff": "2011-06-01",
+      "horizon_days": 60,
+      "customers": 4324,
+      "inactive": 2996,
+      "inactive_share": 0.6929
+    },
+    {
+      "cutoff": "2011-06-01",
+      "horizon_days": 90,
+      "customers": 4324,
+      "inactive": 2740,
+      "inactive_share": 0.6337
+    },
+    {
+      "cutoff": "2011-06-01",
+      "horizon_days": 180,
+      "customers": 4324,
+      "inactive": 1880,
+      "inactive_share": 0.4348
+    },
+    {
+      "cutoff": "2011-09-01",
+      "horizon_days": 30,
+      "customers": 4324,
+      "inactive": 3281,
+      "inactive_share": 0.7588
+    },
+    {
+      "cutoff": "2011-09-01",
+      "horizon_days": 60,
+      "customers": 4324,
+      "inactive": 2681,
+      "inactive_share": 0.62
+    },
+    {
+      "cutoff": "2011-09-01",
+      "horizon_days": 90,
+      "customers": 4324,
+      "inactive": 2182,
+      "inactive_share": 0.5046
+    }
+  ],
+  "rfm": {
+    "snapshot": "2011-12-10",
+    "customers": 5852,
+    "recency_days": {
+      "p10": 9.0,
+      "p25": 26.0,
+      "p50": 96.0,
+      "p75": 380.0,
+      "p90": 531.0,
+      "p95": 624.0
+    },
+    "frequency": {
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 3.0,
+      "p75": 7.0,
+      "p90": 13.0,
+      "p95": 20.0
+    },
+    "monetary": {
+      "p10": 162.52,
+      "p25": 342.2,
+      "p50": 860.26,
+      "p75": 2247.55,
+      "p90": 5393.08,
+      "p95": 9270.27
+    },
+    "quintile_edges": {
+      "recency": [
+        20.0,
+        59.0,
+        187.0,
+        409.0
+      ],
+      "frequency": [
+        1.0,
+        2.0,
+        4.0,
+        8.0
+      ],
+      "monetary": [
+        286.69,
+        605.95,
+        1212.97,
+        2898.32
+      ]
+    },
+    "single_order_share": 0.2765,
+    "top_1_percent_value_share": 0.3201,
+    "top_10_percent_value_share": 0.6378,
+    "top_20_percent_value_share": 0.7708
+  },
+  "cohorts": [
+    {
+      "cohort": "2009-12",
+      "customers": 951,
+      "retention": {
+        "1": 0.3502,
+        "2": 0.3333,
+        "3": 0.4248,
+        "6": 0.3764,
+        "9": 0.3617,
+        "12": 0.3764
+      }
+    },
+    {
+      "cohort": "2010-01",
+      "customers": 368,
+      "retention": {
+        "1": 0.2147,
+        "2": 0.3207,
+        "3": 0.3152,
+        "6": 0.269,
+        "9": 0.3261,
+        "12": 0.2283
+      }
+    },
+    {
+      "cohort": "2010-02",
+      "customers": 375,
+      "retention": {
+        "1": 0.2347,
+        "2": 0.2267,
+        "3": 0.2933,
+        "6": 0.192,
+        "9": 0.2773,
+        "12": 0.152
+      }
+    },
+    {
+      "cohort": "2010-03",
+      "customers": 441,
+      "retention": {
+        "1": 0.1905,
+        "2": 0.2313,
+        "3": 0.2426,
+        "6": 0.2472,
+        "9": 0.1088,
+        "12": 0.1995
+      }
+    },
+    {
+      "cohort": "2010-04",
+      "customers": 294,
+      "retention": {
+        "1": 0.1905,
+        "2": 0.1905,
+        "3": 0.1599,
+        "6": 0.2755,
+        "9": 0.1088,
+        "12": 0.1429
+      }
+    },
+    {
+      "cohort": "2010-05",
+      "customers": 255,
+      "retention": {
+        "1": 0.1569,
+        "2": 0.1686,
+        "3": 0.1765,
+        "6": 0.2118,
+        "9": 0.0824,
+        "12": 0.1529
+      }
+    },
+    {
+      "cohort": "2010-06",
+      "customers": 267,
+      "retention": {
+        "1": 0.176,
+        "2": 0.1873,
+        "3": 0.206,
+        "6": 0.1273,
+        "9": 0.1124,
+        "12": 0.1498
+      }
+    },
+    {
+      "cohort": "2010-07",
+      "customers": 185,
+      "retention": {
+        "1": 0.1568,
+        "2": 0.1838,
+        "3": 0.2973,
+        "6": 0.1135,
+        "9": 0.1135,
+        "12": 0.1297
+      }
+    },
+    {
+      "cohort": "2010-08",
+      "customers": 163,
+      "retention": {
+        "1": 0.1963,
+        "2": 0.2883,
+        "3": 0.3252,
+        "6": 0.0982,
+        "9": 0.1288,
+        "12": 0.1472
+      }
+    },
+    {
+      "cohort": "2010-09",
+      "customers": 239,
+      "retention": {
+        "1": 0.2301,
+        "2": 0.2343,
+        "3": 0.1297,
+        "6": 0.1381,
+        "9": 0.1297,
+        "12": 0.2259
+      }
+    },
+    {
+      "cohort": "2010-10",
+      "customers": 375,
+      "retention": {
+        "1": 0.2587,
+        "2": 0.1467,
+        "3": 0.1253,
+        "6": 0.1307,
+        "9": 0.0933,
+        "12": 0.192
+      }
+    },
+    {
+      "cohort": "2010-11",
+      "customers": 326,
+      "retention": {
+        "1": 0.1748,
+        "2": 0.0951,
+        "3": 0.0951,
+        "6": 0.1288,
+        "9": 0.092,
+        "12": 0.2515
+      }
+    },
+    {
+      "cohort": "2010-12",
+      "customers": 76,
+      "retention": {
+        "1": 0.0921,
+        "2": 0.0526,
+        "3": 0.0921,
+        "6": 0.0526,
+        "9": 0.0263,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-01",
+      "customers": 72,
+      "retention": {
+        "1": 0.1667,
+        "2": 0.2222,
+        "3": 0.1944,
+        "6": 0.1528,
+        "9": 0.2083,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-02",
+      "customers": 125,
+      "retention": {
+        "1": 0.16,
+        "2": 0.16,
+        "3": 0.184,
+        "6": 0.16,
+        "9": 0.184,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-03",
+      "customers": 179,
+      "retention": {
+        "1": 0.1788,
+        "2": 0.2179,
+        "3": 0.2011,
+        "6": 0.2067,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-04",
+      "customers": 106,
+      "retention": {
+        "1": 0.2453,
+        "2": 0.1981,
+        "3": 0.1981,
+        "6": 0.1792,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-05",
+      "customers": 111,
+      "retention": {
+        "1": 0.2342,
+        "2": 0.2432,
+        "3": 0.1622,
+        "6": 0.2613,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-06",
+      "customers": 108,
+      "retention": {
+        "1": 0.2315,
+        "2": 0.213,
+        "3": 0.2685,
+        "6": null,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-07",
+      "customers": 101,
+      "retention": {
+        "1": 0.2079,
+        "2": 0.297,
+        "3": 0.2772,
+        "6": null,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-08",
+      "customers": 107,
+      "retention": {
+        "1": 0.2617,
+        "2": 0.2991,
+        "3": 0.2617,
+        "6": null,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-09",
+      "customers": 188,
+      "retention": {
+        "1": 0.2713,
+        "2": 0.3777,
+        "3": null,
+        "6": null,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-10",
+      "customers": 221,
+      "retention": {
+        "1": 0.3167,
+        "2": null,
+        "3": null,
+        "6": null,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-11",
+      "customers": 191,
+      "retention": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "6": null,
+        "9": null,
+        "12": null
+      }
+    },
+    {
+      "cohort": "2011-12",
+      "customers": 28,
+      "retention": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "6": null,
+        "9": null,
+        "12": null
+      }
+    }
+  ],
+  "monthly_sales": [
+    {
+      "month": "2009-12",
+      "invoices": 1666,
+      "customers": 951,
+      "value": 801102.97,
+      "missing_customer_line_share": 0.2997
+    },
+    {
+      "month": "2010-01",
+      "invoices": 1049,
+      "customers": 701,
+      "value": 613850.81,
+      "missing_customer_line_share": 0.2889
+    },
+    {
+      "month": "2010-02",
+      "invoices": 1189,
+      "customers": 771,
+      "value": 539744.69,
+      "missing_customer_line_share": 0.1726
+    },
+    {
+      "month": "2010-03",
+      "invoices": 1647,
+      "customers": 1051,
+      "value": 764333.85,
+      "missing_customer_line_share": 0.1985
+    },
+    {
+      "month": "2010-04",
+      "invoices": 1435,
+      "customers": 939,
+      "value": 648993.82,
+      "missing_customer_line_share": 0.1799
+    },
+    {
+      "month": "2010-05",
+      "invoices": 1484,
+      "customers": 965,
+      "value": 645645.39,
+      "missing_customer_line_share": 0.1509
+    },
+    {
+      "month": "2010-06",
+      "invoices": 1612,
+      "customers": 1034,
+      "value": 699316.02,
+      "missing_customer_line_share": 0.1969
+    },
+    {
+      "month": "2010-07",
+      "invoices": 1507,
+      "customers": 924,
+      "value": 634896.99,
+      "missing_customer_line_share": 0.1669
+    },
+    {
+      "month": "2010-08",
+      "invoices": 1402,
+      "customers": 910,
+      "value": 676060.72,
+      "missing_customer_line_share": 0.1858
+    },
+    {
+      "month": "2010-09",
+      "invoices": 1789,
+      "customers": 1136,
+      "value": 871878.34,
+      "missing_customer_line_share": 0.1571
+    },
+    {
+      "month": "2010-10",
+      "invoices": 2244,
+      "customers": 1492,
+      "value": 1098017.67,
+      "missing_customer_line_share": 0.1414
+    },
+    {
+      "month": "2010-11",
+      "invoices": 2719,
+      "customers": 1606,
+      "value": 1435680.12,
+      "missing_customer_line_share": 0.2109
+    },
+    {
+      "month": "2010-12",
+      "invoices": 1550,
+      "customers": 884,
+      "value": 777931.77,
+      "missing_customer_line_share": 0.3693
+    },
+    {
+      "month": "2011-01",
+      "invoices": 1081,
+      "customers": 739,
+      "value": 671933.19,
+      "missing_customer_line_share": 0.381
+    },
+    {
+      "month": "2011-02",
+      "invoices": 1093,
+      "customers": 757,
+      "value": 508886.2,
+      "missing_customer_line_share": 0.2638
+    },
+    {
+      "month": "2011-03",
+      "invoices": 1440,
+      "customers": 973,
+      "value": 691257.61,
+      "missing_customer_line_share": 0.2402
+    },
+    {
+      "month": "2011-04",
+      "invoices": 1235,
+      "customers": 853,
+      "value": 516218.12,
+      "missing_customer_line_share": 0.2211
+    },
+    {
+      "month": "2011-05",
+      "invoices": 1668,
+      "customers": 1054,
+      "value": 741192.41,
+      "missing_customer_line_share": 0.216
+    },
+    {
+      "month": "2011-06",
+      "invoices": 1525,
+      "customers": 990,
+      "value": 738751.87,
+      "missing_customer_line_share": 0.243
+    },
+    {
+      "month": "2011-07",
+      "invoices": 1452,
+      "customers": 946,
+      "value": 689364.41,
+      "missing_customer_line_share": 0.305
+    },
+    {
+      "month": "2011-08",
+      "invoices": 1339,
+      "customers": 933,
+      "value": 725513.5,
+      "missing_customer_line_share": 0.2163
+    },
+    {
+      "month": "2011-09",
+      "invoices": 1818,
+      "customers": 1259,
+      "value": 1030475.36,
+      "missing_customer_line_share": 0.1873
+    },
+    {
+      "month": "2011-10",
+      "invoices": 2005,
+      "customers": 1361,
+      "value": 1106669.82,
+      "missing_customer_line_share": 0.1642
+    },
+    {
+      "month": "2011-11",
+      "invoices": 2751,
+      "customers": 1660,
+      "value": 1457745.53,
+      "missing_customer_line_share": 0.2261
+    },
+    {
+      "month": "2011-12",
+      "invoices": 816,
+      "customers": 614,
+      "value": 615493.27,
+      "missing_customer_line_share": 0.3112
+    }
+  ]
+}

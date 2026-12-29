@@ -8,10 +8,19 @@ version = "0.1.0"
 description = "A customer intelligence and predictive analytics platform."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy>=2.6,<3",
+    "pandas>=3.1,<4",
+    "pyarrow>=27,<28",
+    "python-calamine>=0.11,<0.12",
+]
+
+[project.scripts]
+segmentiq-data = "segmentiq.cli:main"
 
 [project.optional-dependencies]
 dev = [
+    "openpyxl>=3.1,<4",
     "pytest>=9.0,<10",
     "ruff>=0.17,<0.18",
 ]
