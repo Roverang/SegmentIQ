@@ -1,0 +1,375 @@
+{
+  "horizon_days": 90,
+  "splits": {
+    "train": {
+      "cutoffs": [
+        "2010-12-01",
+        "2011-03-01"
+      ],
+      "rows": 8499,
+      "churn_rate": 0.6496058359807036
+    },
+    "validation": {
+      "cutoffs": [
+        "2011-06-01"
+      ],
+      "rows": 4324,
+      "churn_rate": 0.633672525439408
+    },
+    "test": {
+      "cutoffs": [
+        "2011-09-01"
+      ],
+      "rows": 4324,
+      "churn_rate": 0.5046253469010176
+    }
+  },
+  "candidates": [
+    {
+      "family": "Logistic regression",
+      "setting": "alpha=100",
+      "pr_auc": 0.84689084630501,
+      "roc_auc": 0.7984445273906953
+    },
+    {
+      "family": "Logistic regression",
+      "setting": "alpha=10",
+      "pr_auc": 0.8463584077889466,
+      "roc_auc": 0.7993647699623978
+    },
+    {
+      "family": "Logistic regression",
+      "setting": "alpha=1",
+      "pr_auc": 0.8456491840409617,
+      "roc_auc": 0.7995578504018286
+    },
+    {
+      "family": "Random forest",
+      "setting": "min_samples_leaf=10",
+      "pr_auc": 0.8303335050812004,
+      "roc_auc": 0.7864476194426012
+    },
+    {
+      "family": "Random forest",
+      "setting": "min_samples_leaf=30",
+      "pr_auc": 0.8388818475598151,
+      "roc_auc": 0.7941332808007078
+    },
+    {
+      "family": "Random forest",
+      "setting": "min_samples_leaf=60",
+      "pr_auc": 0.8428314037569516,
+      "roc_auc": 0.7964616511833664
+    },
+    {
+      "family": "Gradient boosting",
+      "setting": "max_iter=60, max_leaf_nodes=4",
+      "pr_auc": 0.8471498411824809,
+      "roc_auc": 0.798379207218167
+    },
+    {
+      "family": "Gradient boosting",
+      "setting": "max_iter=60, max_leaf_nodes=12",
+      "pr_auc": 0.846517561017804,
+      "roc_auc": 0.8001908915800339
+    },
+    {
+      "family": "Gradient boosting",
+      "setting": "max_iter=150, max_leaf_nodes=4",
+      "pr_auc": 0.8457498053309833,
+      "roc_auc": 0.8001085213448351
+    },
+    {
+      "family": "Gradient boosting",
+      "setting": "max_iter=150, max_leaf_nodes=12",
+      "pr_auc": 0.8427684352944236,
+      "roc_auc": 0.7982022552163975
+    }
+  ],
+  "heuristic_validation": {
+    "pr_auc": 0.8159824236625952,
+    "roc_auc": 0.7458379414583794,
+    "threshold": 93.0,
+    "flagged": 2333,
+    "flagged_share": 0.5395467160037003,
+    "precision": 0.8002571795970853,
+    "recall": 0.6813868613138686
+  },
+  "selected": {
+    "family": "Logistic regression",
+    "setting": "alpha=100"
+  },
+  "validation": {
+    "pr_auc": 0.84689084630501,
+    "roc_auc": 0.7984445273906953,
+    "threshold": 0.6512846613362536,
+    "flagged": 2732,
+    "flagged_share": 0.6318223866790009,
+    "precision": 0.8001464128843339,
+    "recall": 0.7978102189781022,
+    "calibration": {
+      "brier": 0.1691248325978867,
+      "brier_of_base_rate": 0.2321316559426508,
+      "log_loss": 0.5131816861458596,
+      "mean_predicted": 0.671975985520687,
+      "observed_rate": 0.633672525439408,
+      "expected_calibration_error": 0.03830346008127909,
+      "bins": [
+        {
+          "customers": 433,
+          "predicted": 0.17179598057566617,
+          "observed": 0.08775981524249422
+        },
+        {
+          "customers": 433,
+          "predicted": 0.3780962786458668,
+          "observed": 0.3302540415704388
+        },
+        {
+          "customers": 433,
+          "predicted": 0.5296974336815635,
+          "observed": 0.46420323325635104
+        },
+        {
+          "customers": 433,
+          "predicted": 0.637551589387436,
+          "observed": 0.5866050808314087
+        },
+        {
+          "customers": 432,
+          "predicted": 0.7240459747420942,
+          "observed": 0.7106481481481481
+        },
+        {
+          "customers": 432,
+          "predicted": 0.7844065814846896,
+          "observed": 0.7453703703703703
+        },
+        {
+          "customers": 432,
+          "predicted": 0.8275142864620596,
+          "observed": 0.7893518518518519
+        },
+        {
+          "customers": 432,
+          "predicted": 0.8684893461345079,
+          "observed": 0.8657407407407407
+        },
+        {
+          "customers": 432,
+          "predicted": 0.8892704434661411,
+          "observed": 0.8541666666666666
+        },
+        {
+          "customers": 432,
+          "predicted": 0.9111390764134015,
+          "observed": 0.9050925925925926
+        }
+      ]
+    }
+  },
+  "importance": [
+    {
+      "feature": "active_months",
+      "pr_auc_drop": 0.02098101135861432,
+      "std": 0.0029510092372501684
+    },
+    {
+      "feature": "orders",
+      "pr_auc_drop": 0.01380624948888608,
+      "std": 0.0029025309315601224
+    },
+    {
+      "feature": "overdue_ratio",
+      "pr_auc_drop": 0.012569924128856103,
+      "std": 0.0030866937007356945
+    },
+    {
+      "feature": "mean_gap_days",
+      "pr_auc_drop": 0.010893657306075489,
+      "std": 0.003273748314936527
+    },
+    {
+      "feature": "tenure_days",
+      "pr_auc_drop": 0.005447763560051266,
+      "std": 0.001235212856354961
+    },
+    {
+      "feature": "net_sales",
+      "pr_auc_drop": 0.005192937803672637,
+      "std": 0.003205620751807361
+    },
+    {
+      "feature": "orders_last_90",
+      "pr_auc_drop": 0.003993606065280364,
+      "std": 0.0018215531701001892
+    },
+    {
+      "feature": "average_order_value",
+      "pr_auc_drop": 0.0006847401146836795,
+      "std": 0.0006065948791084311
+    },
+    {
+      "feature": "is_uk",
+      "pr_auc_drop": 0.0005913881020156109,
+      "std": 0.0003199584363498863
+    },
+    {
+      "feature": "recency_days",
+      "pr_auc_drop": -4.4817075224667934e-05,
+      "std": 3.889165267440169e-05
+    },
+    {
+      "feature": "distinct_products",
+      "pr_auc_drop": -7.132063066609407e-05,
+      "std": 0.0006166091042850093
+    },
+    {
+      "feature": "reversal_share",
+      "pr_auc_drop": -0.0004990739802597122,
+      "std": 0.00018726535711327685
+    }
+  ],
+  "logistic_coefficients": {
+    "recency_days": -0.0026573954397002574,
+    "orders": -0.3826836514743989,
+    "orders_last_90": -0.14751327811277748,
+    "active_months": -0.43684375042365664,
+    "tenure_days": 0.1325648810569679,
+    "mean_gap_days": 0.22977373301590778,
+    "overdue_ratio": 0.1908627928637561,
+    "net_sales": -0.18082267949623035,
+    "average_order_value": -0.032944824449694425,
+    "distinct_products": -0.04643188256809413,
+    "reversal_share": 0.011901269759707598,
+    "is_uk": 0.06759344465137791
+  },
+  "test": {
+    "selected": {
+      "pr_auc": 0.7378853943641359,
+      "roc_auc": 0.7706418956216767,
+      "threshold": 0.6512846613362536,
+      "flagged": 2762,
+      "flagged_share": 0.6387604070305273,
+      "precision": 0.6622013034033309,
+      "recall": 0.8382218148487626,
+      "intervals": {
+        "pr_auc": [
+          0.7170333443603186,
+          0.7579010397809852
+        ],
+        "roc_auc": [
+          0.7570425480740423,
+          0.783726026705038
+        ],
+        "pr_auc_gain": [
+          0.04365570929924181,
+          0.074474729560995
+        ]
+      },
+      "calibration": {
+        "brier": 0.22330971934004354,
+        "brier_of_base_rate": 0.24997860616604525,
+        "log_loss": 0.6484276978330311,
+        "mean_predicted": 0.6758975864577337,
+        "observed_rate": 0.5046253469010176,
+        "expected_calibration_error": 0.1712722395567162,
+        "bins": [
+          {
+            "customers": 433,
+            "predicted": 0.17237789239777862,
+            "observed": 0.050808314087759814
+          },
+          {
+            "customers": 433,
+            "predicted": 0.3825002237358329,
+            "observed": 0.18937644341801385
+          },
+          {
+            "customers": 433,
+            "predicted": 0.5308642303987561,
+            "observed": 0.3394919168591224
+          },
+          {
+            "customers": 433,
+            "predicted": 0.640542227392243,
+            "observed": 0.4341801385681293
+          },
+          {
+            "customers": 432,
+            "predicted": 0.7291388536692499,
+            "observed": 0.5046296296296297
+          },
+          {
+            "customers": 432,
+            "predicted": 0.7901711231953683,
+            "observed": 0.5972222222222222
+          },
+          {
+            "customers": 432,
+            "predicted": 0.8350743909568953,
+            "observed": 0.6712962962962963
+          },
+          {
+            "customers": 432,
+            "predicted": 0.8750860658571445,
+            "observed": 0.7175925925925926
+          },
+          {
+            "customers": 432,
+            "predicted": 0.8934878441375042,
+            "observed": 0.7337962962962963
+          },
+          {
+            "customers": 432,
+            "predicted": 0.9119952947159776,
+            "observed": 0.8101851851851852
+          }
+        ]
+      },
+      "top_fifth_precision": 0.7719907407407407
+    },
+    "logistic": {
+      "pr_auc": 0.7378853943641359,
+      "roc_auc": 0.7706418956216767
+    },
+    "heuristic": {
+      "pr_auc": 0.6793700024741887,
+      "roc_auc": 0.7080210636041767,
+      "threshold": 93.0,
+      "flagged": 2380,
+      "flagged_share": 0.5504162812210915,
+      "precision": 0.6542016806722689,
+      "recall": 0.7135655362053163
+    },
+    "groups": {
+      "One order": {
+        "customers": 1578,
+        "churn_rate": 0.7268694550063372,
+        "pr_auc": 0.7985965623970704,
+        "roc_auc": 0.6056877924253121
+      },
+      "Two or more orders": {
+        "customers": 2746,
+        "churn_rate": 0.37691187181354696,
+        "pr_auc": 0.5977661508401028,
+        "roc_auc": 0.7522244527453786
+      }
+    }
+  },
+  "sensitivity_180": {
+    "fit_cutoff": "2010-12-01",
+    "check_cutoff": "2011-06-01",
+    "customers": 4324,
+    "churn_rate": 0.43478260869565216,
+    "model": {
+      "pr_auc": 0.7014096906918147,
+      "roc_auc": 0.7853105303478775
+    },
+    "heuristic": {
+      "pr_auc": 0.6476415557687778,
+      "roc_auc": 0.7295016888950795
+    },
+    "mean_predicted": 0.5669604349987122
+  }
+}

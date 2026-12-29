@@ -98,3 +98,53 @@ def share_columns(
     percent_axis(axes)
     axes.set_ylim(0, max(values) * 1.15)
     save(figure, path)
+
+
+def precision_recall_chart(
+    path: Path,
+    curves: dict[str, tuple[np.ndarray, np.ndarray]],
+    base_rate: float,
+    *,
+    title: str,
+    subtitle: str,
+) -> None:
+    figure, axes = new_chart(title, subtitle, (7.5, 5))
+    for color, (name, (precision, recall)) in zip(SERIES, curves.items(), strict=False):
+        axes.plot(recall, precision, color=color, linewidth=2, label=name)
+    label = f"Churn rate {base_rate:.0%}"
+    axes.axhline(base_rate, color=MUTED, linewidth=1.5, linestyle=(0, (4, 3)), label=label)
+    percent_axis(axes)
+    axes.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    axes.set(xlim=(0, 1), ylim=(0, 1.02), xlabel="Recall", ylabel="Precision")
+    axes.legend(frameon=False, labelcolor=INK, loc="lower left", fontsize=9.5)
+    save(figure, path)
+
+
+def calibration_chart(
+    path: Path, series: dict[str, list[dict[str, float]]], *, title: str, subtitle: str
+) -> None:
+    figure, axes = new_chart(title, subtitle, (6.5, 5.6))
+    axes.plot([0, 1], [0, 1], color=MUTED, linewidth=1.5, linestyle=(0, (4, 3)), label="Perfect")
+    for color, (name, bins) in zip(SERIES, series.items(), strict=False):
+        axes.plot(
+            [b["predicted"] for b in bins], [b["observed"] for b in bins], "-o", color=color,
+            linewidth=2, markersize=8, markeredgecolor="white", markeredgewidth=1.5, label=name,
+        )  # fmt: skip
+    percent_axis(axes)
+    axes.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    axes.set(xlim=(0, 1), ylim=(0, 1), xlabel="Predicted churn", ylabel="Observed churn")
+    axes.legend(frameon=False, labelcolor=INK, loc="upper left", fontsize=9.5)
+    save(figure, path)
+
+
+def ranked_bars(
+    path: Path, labels: Sequence[str], values: Sequence[float], *, title: str, subtitle: str
+) -> None:
+    figure, axes = new_chart(title, subtitle, (8.5, 4.8))
+    bars = axes.barh(labels, values, height=0.55, color=SERIES[0])
+    axes.bar_label(bars, [f"{v:.3f}" for v in values], padding=4, color=INK, fontsize=9)
+    axes.invert_yaxis()
+    axes.set_xticks([])
+    axes.spines["bottom"].set_visible(False)
+    axes.margins(x=0.1)
+    save(figure, path)

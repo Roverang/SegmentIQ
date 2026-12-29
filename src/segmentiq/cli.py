@@ -21,6 +21,9 @@ from segmentiq.analytics import (
     render_analytics_report,
     run_queries,
 )
+from segmentiq.churn import train_and_evaluate
+from segmentiq.churn_report import render_churn_report
+from segmentiq.churn_report import write_charts as write_churn_charts
 from segmentiq.cohorts import (
     cohort_retention,
     render_cohort_report,
@@ -37,6 +40,16 @@ from segmentiq.transactions import classify_transactions, read_workbook
 
 PROCESSED_NAME = "transactions.parquet"
 PROFILE_NAME = "data_profile.json"
+STEPS = (
+    "download",
+    "build",
+    "report",
+    "load",
+    "analyze",
+    "segment",
+    "cohorts",
+    "churn",
+)
 
 
 def build(data_dir: Path) -> Path:
@@ -153,14 +166,20 @@ def cohorts(data_dir: Path, report_dir: Path, sql_dir: Path) -> None:
     )
 
 
+def churn(data_dir: Path, report_dir: Path) -> None:
+    result = train_and_evaluate(read_processed(data_dir))
+    result.scores.to_parquet(data_dir / "processed" / "customer_churn_scores.parquet")
+    write_churn_charts(result, report_dir / "figures")
+    write_text(report_dir / "churn_metrics.json", json.dumps(result.metrics, indent=2) + "\n")
+    write_text(report_dir / "churn_model_report.md", render_churn_report(result.metrics))
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="segmentiq-data", description=__doc__)
     parser.add_argument(
         "step",
-        choices=["download", "build", "report", "load", "analyze", "segment", "cohorts", "all"],
-        help="download the workbook, build the processed file, write the quality report, load "
-        "PostgreSQL, run the SQL analytics, segment customers, analyze cohorts, or do "
-        "everything in that order",
+        choices=[*STEPS, "all"],
+        help="one step of the pipeline, or all of them in this order",
     )
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--report-dir", type=Path, default=Path("reports"))
@@ -183,6 +202,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         segment(args.data_dir, args.report_dir, args.sql_dir)
     if args.step in ("cohorts", "all"):
         cohorts(args.data_dir, args.report_dir, args.sql_dir)
+    if args.step in ("churn", "all"):
+        churn(args.data_dir, args.report_dir)
 
 
 if __name__ == "__main__":

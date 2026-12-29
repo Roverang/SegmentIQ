@@ -2,7 +2,7 @@
 
 A customer intelligence and predictive analytics platform.
 
-**Status:** Phase 04, cohort and retention analysis. No models or dashboards yet.
+**Status:** Phase 05, churn prediction. No dashboards yet.
 
 ## Setup
 
@@ -31,7 +31,7 @@ segmentiq-data all
 This downloads [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from
 UCI, checks its SHA-256, combines both worksheets, writes the quality report, loads PostgreSQL and
 runs the KPI queries. The steps can also be run one at a time with `download`, `build`, `report`,
-`load`, `analyze`, `segment` and `cohorts`. The last four need a database: see [database setup](docs/database.md).
+`load`, `analyze`, `segment`, `cohorts` and `churn`. Those from `load` to `cohorts` need a database: see [database setup](docs/database.md).
 
 - [Data quality and feasibility report](reports/data_quality_report.md)
 - [Data dictionary](docs/data_dictionary.md)
@@ -43,6 +43,7 @@ runs the KPI queries. The steps can also be run one at a time with `download`, `
 - [SQL analytics report](reports/sql_analytics_report.md)
 - [RFM segmentation report](reports/rfm_segmentation_report.md)
 - [Cohort and retention report](reports/cohort_retention_report.md)
+- [Churn model report](reports/churn_model_report.md)
 - [Technical decisions](docs/decisions.md)
 
 ## Development

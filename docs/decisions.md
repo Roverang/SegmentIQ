@@ -15,3 +15,7 @@
 | 04 | Leave out months and windows that are not fully observed | Counting them would make recent cohorts look worse than they are |
 | 04 | Leave the first cohort out of averages | The data starts in December 2009, so that cohort mixes new and existing customers |
 | 04 | Measure repeat purchases on a later day | Orders split over several invoices on one day are not a return visit |
+| 05 | Fix the split, model rule and threshold rule before looking at test results | The test cutoff stays an honest check |
+| 05 | Keep logistic regression | The best tree model did not add the 0.01 validation PR-AUC required for the extra complexity |
+| 05 | Do not recalibrate after seeing the test gap | It would tune the model on test data. The gap is reported instead |
+| 05 | Use a fixed 365-day feature window | Otherwise later cutoffs would have longer histories than earlier ones |
