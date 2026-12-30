@@ -1,0 +1,106 @@
+{
+  "name": "SegmentIQ",
+  "dataColors": [
+    "#1F5FA8",
+    "#E07B39",
+    "#2A9D8F",
+    "#8E5EA2",
+    "#C94C4C",
+    "#6C7A89"
+  ],
+  "foreground": "#1B2A41",
+  "foregroundNeutralSecondary": "#5A6675",
+  "tableAccent": "#1F5FA8",
+  "textClasses": {
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2A41"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#1B2A41"
+    },
+    "callout": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2A41"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "subTitle": [
+          {
+            "fontSize": 9,
+            "fontColor": {
+              "solid": {
+                "color": "#5A6675"
+              }
+            }
+          }
+        ],
+        "padding": [
+          {
+            "left": 12,
+            "top": 10,
+            "right": 12,
+            "bottom": 10
+          }
+        ],
+        "spacing": [
+          {
+            "customizeSpacing": true,
+            "spaceBelowSubTitle": 6,
+            "spaceAbovePlotArea": 6
+          }
+        ],
+        "categoryAxis": [
+          {
+            "fontSize": 9
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 9
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "lineChartType": "linear",
+            "strokeWidth": 2
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "label": [
+          {
+            "$id": "default",
+            "fontSize": 10
+          }
+        ]
+      }
+    }
+  }
+}

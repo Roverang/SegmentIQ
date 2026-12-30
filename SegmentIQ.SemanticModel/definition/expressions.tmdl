@@ -1,0 +1,7 @@
+expression DataFolder = "C:\path\to\segmentiq\data\processed\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d1f1ca11-2e37-4c0f-a0ab-18f3f1667154
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

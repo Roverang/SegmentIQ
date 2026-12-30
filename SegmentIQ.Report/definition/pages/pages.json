@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "2c4e0e8990037a70b9ba",
+    "customer_segmentation",
+    "cohort_retention",
+    "churn_risk"
+  ],
+  "activePageName": "2c4e0e8990037a70b9ba"
+}

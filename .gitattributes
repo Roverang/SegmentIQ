@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Replaces the local DataFolder path with a placeholder. See dashboards/power_bi/README.md.
+SegmentIQ.SemanticModel/definition/expressions.tmdl filter=datafolder

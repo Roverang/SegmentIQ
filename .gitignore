@@ -49,3 +49,10 @@ desktop.ini
 # Power BI files contain the imported data
 *.pbix
 *.pbit
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+backups/
+
+# Private notes
+private/
+CLAUDE.md

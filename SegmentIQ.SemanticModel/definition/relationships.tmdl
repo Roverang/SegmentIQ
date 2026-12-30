@@ -1,0 +1,16 @@
+relationship 8df9bb96-1d64-ac8a-f0ea-73727ff1c52e
+	fromColumn: fact_sales.date
+	toColumn: dim_date.date
+
+relationship 5ba177a2-3f32-ac7b-bd57-f937373aff7b
+	fromColumn: fact_sales.stock_code
+	toColumn: dim_product.stock_code
+
+relationship d7e16c0c-b481-debd-6896-4f131f877bc7
+	fromColumn: fact_sales.country
+	toColumn: dim_country.country
+
+relationship a4a6c6f0-fc05-b16b-117c-a4b9f18addd2
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customer.customer_id
+

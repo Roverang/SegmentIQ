@@ -1,0 +1,26 @@
+// Run in DAX query view after creating the measures. Every row must show OK.
+// Expected values are copied from expected_values.json.
+DEFINE
+    VAR Checks =
+        UNION (
+            ROW ( "Check", "Rows in dim_date", "Actual", COUNTROWS ( dim_date ), "Expected", 761.00 ),
+            ROW ( "Check", "Rows in dim_product", "Actual", COUNTROWS ( dim_product ), "Expected", 5131.00 ),
+            ROW ( "Check", "Rows in dim_country", "Actual", COUNTROWS ( dim_country ), "Expected", 43.00 ),
+            ROW ( "Check", "Rows in dim_customer", "Actual", COUNTROWS ( dim_customer ), "Expected", 5943.00 ),
+            ROW ( "Check", "Rows in fact_sales", "Actual", COUNTROWS ( fact_sales ), "Expected", 1015517.00 ),
+            ROW ( "Check", "Rows in fact_cohort", "Actual", COUNTROWS ( fact_cohort ), "Expected", 300.00 ),
+            ROW ( "Check", "Gross Product Sales", "Actual", [Gross Product Sales], "Expected", 19700954.46 ),
+            ROW ( "Check", "Net Product Sales", "Actual", [Net Product Sales], "Expected", 18981261.52 ),
+            ROW ( "Check", "Cancellations (inferred)", "Actual", [Cancellations (inferred)], "Expected", 346262.84 ),
+            ROW ( "Check", "Returns (inferred)", "Actual", [Returns (inferred)], "Expected", 309734.67 ),
+            ROW ( "Check", "Non-product Charges", "Actual", [Non-product Charges], "Expected", 76114.68 ),
+            ROW ( "Check", "Orders", "Actual", [Orders], "Expected", 39516.00 ),
+            ROW ( "Check", "Average Order Value", "Actual", [Average Order Value], "Expected", 498.56 ),
+            ROW ( "Check", "Customers", "Actual", [Customers], "Expected", 5852.00 ),
+            ROW ( "Check", "Returning Customers", "Actual", [Returning Customers], "Expected", 4234.00 )
+        )
+EVALUATE
+ADDCOLUMNS (
+    Checks,
+    "Result", IF ( ABS ( ROUND ( [Actual], 2 ) - [Expected] ) < 0.005, "OK", "CHECK" )
+)

@@ -1,0 +1,25 @@
+table dim_country
+	lineageTag: 94dc68b6-b48f-4b25-bc29-bd1566b8faef
+
+	column country
+		dataType: string
+		lineageTag: 35326928-487b-4f8f-8bbf-e70ebc261a23
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_country.csv"), [Delimiter = ",", Encoding = 65001]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"country", type text}})
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

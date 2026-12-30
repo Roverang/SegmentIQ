@@ -22,3 +22,5 @@
 | 06 | Ship import-ready files instead of a Power BI report | Power BI Desktop was not available, so a report could not be built or checked |
 | 06 | Export expected measure values from PostgreSQL | Whoever imports the data can confirm the measures |
 | 07 | MIT license for the code only | The dataset keeps its own CC BY 4.0 license and credit |
+| 08 | Generate the Power BI pages from a script | The pages can be rebuilt and checked against Microsoft's schemas |
+| 08 | Leave the semantic model unchanged | It was built and validated by hand. Its gaps are handled in the visuals |

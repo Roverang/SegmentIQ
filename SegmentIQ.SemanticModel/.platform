@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SegmentIQ"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1a62da33-a306-48b2-b3d5-015acfd000fa"
+  }
+}

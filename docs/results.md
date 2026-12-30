@@ -38,4 +38,5 @@ These are patterns, not proof of cause. Test any campaign against a control grou
   validation data to 66.2% on test data. Use it to rank customers, and recalibrate before using probabilities.
 - **One test period.** Performance in other seasons is unknown, and the 180-day results are a sensitivity check only.
 - **History starts in December 2009**, so earlier purchases are unknown and some "new" customers are not new.
-- **No Power BI report was built or run.** The data, measures and page layouts are ready to import.
+- **The Power BI pages are generated from a script.** They were opened and checked in Desktop, but slicers and
+  cross-filtering have not been tested by hand.

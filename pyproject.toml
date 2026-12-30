@@ -25,6 +25,7 @@ segmentiq-data = "segmentiq.cli:main"
 
 [project.optional-dependencies]
 dev = [
+    "jsonschema>=4.25,<5",
     "openpyxl>=3.1,<4",
     "pytest>=9.0,<10",
     "ruff>=0.17,<0.18",
@@ -58,4 +59,5 @@ select = [
 "src/segmentiq/reporting.py" = ["E501"]
 "src/segmentiq/rfm.py" = ["E501"]
 "src/segmentiq/churn_report.py" = ["E501"]
+"scripts/power_bi_report.py" = ["E501"]
 "src/segmentiq/cohorts.py" = ["E501"]

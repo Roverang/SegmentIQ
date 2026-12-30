@@ -1,0 +1,164 @@
+table fact_sales
+	lineageTag: 9fb579b6-62e1-4c5c-8cfa-297b6bfa8aad
+
+	measure 'Gross Product Sales' = CALCULATE(SUM(fact_sales[amount]), fact_sales[value_component] = "gross_product_sale")
+		formatString: £#,##0.00
+		lineageTag: 1c0b336a-76bd-4649-9545-5815896ea4b2
+
+	measure 'Cancellations (inferred)' = -CALCULATE(SUM(fact_sales[amount]), fact_sales[value_component] = "product_cancellation")
+		formatString: £#,##0.00
+		lineageTag: d1ea05c7-dabf-42cf-b139-926eda929cf5
+
+	measure 'Returns (inferred)' = -CALCULATE(SUM(fact_sales[amount]), fact_sales[value_component] = "product_return")
+		formatString: £#,##0.00
+		lineageTag: 5546c801-9df2-4766-98b0-c3bd2d416606
+
+	measure 'Unlinked Reversals' = -CALCULATE(SUM(fact_sales[amount]), fact_sales[value_component] = "product_reversal_unlinked")
+		formatString: £#,##0.00
+		lineageTag: ed00d84b-ad0e-4c3b-b5a2-42b6271c8ec6
+
+	measure 'All Reversals' = [Cancellations (inferred)] + [Returns (inferred)] + [Unlinked Reversals]
+		formatString: £#,##0.00
+		lineageTag: 2c159299-6c10-47ab-b4f9-e75fd4fedbe3
+
+	measure 'Net Product Sales' = [Gross Product Sales] - [All Reversals]
+		formatString: £#,##0.00
+		lineageTag: 82a6e8cf-11d8-4003-852c-c45d6ff91c4c
+
+	measure 'Reversal Rate' = DIVIDE([All Reversals], [Gross Product Sales])
+		formatString: 0.0%
+		lineageTag: 5e2e6554-f789-453e-864f-024fe46cf874
+
+	measure 'Non-product Charges' = CALCULATE(SUM(fact_sales[amount]), fact_sales[value_component] = "non_product_charge")
+		formatString: £#,##0.00
+		lineageTag: 0e5133c8-853a-4b04-a1db-65bd71d58a5b
+
+	measure Orders = CALCULATE(DISTINCTCOUNT(fact_sales[invoice_no]), fact_sales[value_component] = "gross_product_sale")
+		formatString: #,##0
+		lineageTag: c30f8c47-2fa2-4e76-af1d-f804c5f64878
+
+	measure 'Average Order Value' = DIVIDE([Gross Product Sales], [Orders])
+		formatString: £#,##0.00
+		lineageTag: a670ada5-fd14-4597-9c80-4a525f04b70e
+
+	measure Customers = CALCULATE(DISTINCTCOUNT(fact_sales[customer_id]), fact_sales[value_component] = "gross_product_sale", KEEPFILTERS(fact_sales[customer_id] <> "Unknown"))
+		formatString: #,##0
+		lineageTag: e9f5da70-9cc3-496a-8b22-c8acaf132955
+
+	measure 'Returning Customers' = COUNTROWS(FILTER(CALCULATETABLE(VALUES(fact_sales[customer_id]), KEEPFILTERS(fact_sales[customer_id] <> "Unknown")), [Orders] > 1))
+		formatString: #,##0
+		lineageTag: 72838a89-2f64-46c0-bfd4-00f9291b7eb4
+
+	measure 'Returning Customer Share' = DIVIDE([Returning Customers], [Customers])
+		formatString: 0.0%
+		lineageTag: d1e67959-83bb-4a70-8c05-6257f6ad2163
+
+	measure 'Net Sales Change vs Previous Month' = VAR PreviousDates = PREVIOUSMONTH(dim_date[date]) VAR Previous = CALCULATE([Net Product Sales], REMOVEFILTERS(dim_date), PreviousDates) VAR PreviousComplete = CALCULATE(SELECTEDVALUE(dim_date[is_complete_month]), REMOVEFILTERS(dim_date), PreviousDates) RETURN IF(HASONEVALUE(dim_date[month_key]) && SELECTEDVALUE(dim_date[is_complete_month]) && PreviousComplete = TRUE(), DIVIDE([Net Product Sales] - Previous, Previous))
+		formatString: 0.0%
+		lineageTag: 02be0e80-2b9d-4aef-bb02-161a828917a3
+
+	measure 'Retention Rate' = DIVIDE(SUM(fact_cohort[active_customers]), SUM(fact_cohort[cohort_size]))
+		formatString: 0.0%
+		lineageTag: b0c71f3a-d270-4e84-bcbd-e600b6f42a5b
+
+	measure 'Scored Customers' = CALCULATE(COUNTROWS(dim_customer), NOT ISBLANK(dim_customer[churn_probability]))
+		formatString: #,##0
+		lineageTag: 2b36b7e7-e1cc-4c2e-a87a-b418b747cb47
+
+	measure 'Flagged Customers' = CALCULATE(COUNTROWS(dim_customer), dim_customer[is_flagged] = TRUE())
+		formatString: #,##0
+		lineageTag: dd876247-0296-424d-b023-d46142124a31
+
+	measure 'Average Churn Probability' = AVERAGE(dim_customer[churn_probability])
+		formatString: 0.0%
+		lineageTag: 13540005-749a-47c6-8293-1dde1fb347a9
+
+	measure 'Past Net Sales of Flagged Customers' = CALCULATE(SUM(dim_customer[monetary]), dim_customer[is_flagged] = TRUE())
+		formatString: £#,##0.00
+		lineageTag: e9754ce9-08fe-4f8a-88c0-dc0795b18135
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c4688d19-57fa-4f3c-9b9d-6e21873cbbd9
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column invoice_no
+		dataType: string
+		lineageTag: d17eec07-758c-473c-a002-d009f04d5ec4
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 4518d7a3-78a0-4b86-9651-37de81f54e77
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: b1e2177d-4bbd-4396-95e6-9341d8b17d13
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_code
+		dataType: string
+		lineageTag: 5dc85c00-9ef9-433a-b00d-ed9a5c1fb895
+		summarizeBy: none
+		sourceColumn: stock_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_component
+		dataType: string
+		lineageTag: f5f1aafc-c6e7-418b-add4-1584536712d4
+		summarizeBy: none
+		sourceColumn: value_component
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d1a8a96-f496-47b9-ae73-2b0e31d6613b
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 0a726a39-13dc-41ef-bfe9-85c8a3d3ca80
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"invoice_no", type text}, {"customer_id", type text}, {"country", type text}, {"stock_code", type text}, {"value_component", type text}, {"quantity", Int64.Type}, {"amount", Currency.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

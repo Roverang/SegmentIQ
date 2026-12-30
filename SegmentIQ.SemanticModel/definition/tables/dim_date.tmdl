@@ -1,0 +1,84 @@
+table dim_date
+	lineageTag: a129e226-bc30-4bf4-ad3a-637f050501b5
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 549066e7-b972-412d-85da-899d478553ed
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: cc2b468e-7773-4236-a157-24fafb9609aa
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 995bf88e-4027-4595-b726-7ff21056c09d
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: string
+		lineageTag: 5931c1d5-0160-45b6-9304-1231ca8c69d7
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e900f46-d2ea-4b6c-89f8-8c4a93ef41fc
+		summarizeBy: none
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 91afb28b-5df0-4945-9793-d008ccfd1185
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_complete_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2472be2d-7c57-4335-b902-b849601ee1f7
+		summarizeBy: none
+		sourceColumn: is_complete_month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Encoding = 65001]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"year", Int64.Type}, {"month_number", Int64.Type}, {"month", type text}, {"month_key", Int64.Type}, {"month_start", type date}, {"is_complete_month", type text}}, "en-GB"),
+				    Flag = Table.TransformColumns(Typed, {{"is_complete_month", each _ = "t", type logical}})
+				in
+				    Flag
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

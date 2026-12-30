@@ -1,0 +1,41 @@
+table dim_product
+	lineageTag: 25c540c7-6011-44a8-bdf1-cd2dff0e663f
+
+	column stock_code
+		dataType: string
+		lineageTag: 6c74707c-3fe6-423b-9864-3d55cf77ac47
+		summarizeBy: none
+		sourceColumn: stock_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: c16de3d0-f81a-42a1-8d05-417620dce022
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column inferred_type
+		dataType: string
+		lineageTag: 70b6906d-ec20-4328-9b7a-e67a3a21a4e5
+		summarizeBy: none
+		sourceColumn: inferred_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"stock_code", type text}, {"description", type text}, {"inferred_type", type text}})
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
