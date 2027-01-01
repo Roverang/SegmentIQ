@@ -84,6 +84,19 @@ hosted online. The repository holds the model and report definitions, not the da
 The pages were opened in Power BI Desktop 2.161, and 15 model totals were checked there against PostgreSQL. Slicers and
 cross-filtering have not been tested by hand. Number grouping and dates follow the regional settings of the computer.
 
+## Enterprise data architecture extension
+
+An extension on the `enterprise-data-architecture` branch. It changes none of the results above.
+
+| Part | Status |
+| --- | --- |
+| [Governed data products](docs/data_products.md): sales, customer, retention and returns, with contracts | Implemented. 80 checks pass on the full data |
+| Virtual views and persisted snapshots, compared before and after a source change | Implemented in PostgreSQL |
+| [Notebook](notebooks/databricks_data_products.ipynb) with the same products in Spark SQL | Run on local Apache Spark, **not on Databricks** |
+| [SAP Business Data Cloud case study](docs/sap_business_data_cloud.md): S/4HANA, ECC, BW, Datasphere, Databricks, SAP Analytics Cloud | **Proposal only.** No SAP system was used |
+
+The views and snapshots show the trade-off between live access and copies. They are not SAP zero-copy.
+
 ## Limitations
 
 - One company and two years, ending in 2011. Do not generalize to other shops or to today.
@@ -104,6 +117,7 @@ python -m pip install -e ".[dev]" -c constraints.txt
 
 segmentiq-data all               # or one step: download, build, report, load, analyze,
                                  # segment, cohorts, churn, export
+segmentiq-data products          # optional: data products, after load
 pytest
 ruff check .
 ```
@@ -114,7 +128,7 @@ Database tests are skipped unless `SEGMENTIQ_TEST_DATABASE_URL` is set. See [dat
 
 - Reports: [data quality](reports/data_quality_report.md), [SQL analytics](reports/sql_analytics_report.md),
   [RFM segments](reports/rfm_segmentation_report.md), [cohorts](reports/cohort_retention_report.md),
-  [churn model](reports/churn_model_report.md)
+  [churn model](reports/churn_model_report.md), [data products](reports/data_products_report.md)
 - Documentation: [results](docs/results.md), [data dictionary](docs/data_dictionary.md),
   [SQL queries](docs/sql_queries.md), [churn definition](docs/churn_definition.md),
   [data provenance](docs/data_provenance.md)
@@ -122,7 +136,8 @@ Database tests are skipped unless `SEGMENTIQ_TEST_DATABASE_URL` is set. See [dat
 | Path | Purpose |
 | --- | --- |
 | `src/segmentiq/` | Python package |
-| `sql/` | Schema, views and queries |
+| `sql/` | Schema, views, queries and data products |
+| `notebooks/` | Spark SQL notebook |
 | `tests/` | Automated tests |
 | `SegmentIQ.Report/`, `SegmentIQ.SemanticModel/` | Power BI project |
 | `dashboards/` | Power BI guide, import queries and measures |

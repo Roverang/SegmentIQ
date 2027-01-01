@@ -24,3 +24,8 @@
 | 07 | MIT license for the code only | The dataset keeps its own CC BY 4.0 license and credit |
 | 08 | Generate the Power BI pages from a script | The pages can be rebuilt and checked against Microsoft's schemas |
 | 08 | Leave the semantic model unchanged | It was built and validated by hand. Its gaps are handled in the visuals |
+| Extension | Keep data products outside `all` | The existing pipeline and its results stay as they were |
+| Extension | Build snapshots from the published views | Each definition exists once, so the two access paths can only differ in time |
+| Extension | Refresh all snapshots in one transaction | Consumers never see products from different loads |
+| Extension | Compare access by consistency and storage, not speed | Timings on one laptop would not carry over |
+| Extension | Describe SAP integration as a proposal | No SAP system was available to test it |

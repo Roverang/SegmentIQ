@@ -4,16 +4,13 @@ They run when SEGMENTIQ_TEST_DATABASE_URL points to a server where databases can
 test session uses its own temporary database, so no existing data is touched.
 """
 
-import json
 import os
-import uuid
 from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
 import psycopg
 import pytest
-from psycopg import sql
 
 from segmentiq.analytics import (
     compare_cohorts,
@@ -24,10 +21,9 @@ from segmentiq.analytics import (
 )
 from segmentiq.bi import expected_values, export_tables
 from segmentiq.cohorts import cohort_retention
-from segmentiq.database import LoadError, load_transactions
+from segmentiq.database import LoadError
 from segmentiq.profiling import build_profile, customer_orders
 from segmentiq.rfm import customer_rfm
-from segmentiq.transactions import classify_transactions, read_workbook
 
 SERVER = os.environ.get("SEGMENTIQ_TEST_DATABASE_URL")
 SQL_DIR = Path(__file__).parents[1] / "sql"
@@ -40,73 +36,6 @@ TABLES = (
 )
 
 pytestmark = pytest.mark.skipif(not SERVER, reason="SEGMENTIQ_TEST_DATABASE_URL is not set")
-
-
-@pytest.fixture(scope="module")
-def database():
-    name = f"segmentiq_test_{uuid.uuid4().hex[:12]}"
-    with psycopg.connect(SERVER, autocommit=True) as admin:
-        admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
-        try:
-            yield psycopg.conninfo.make_conninfo(SERVER, dbname=name)
-        finally:
-            admin.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))
-
-
-@pytest.fixture
-def conn(database):
-    with psycopg.connect(database, autocommit=True) as connection:
-        connection.execute("DROP SCHEMA IF EXISTS analytics, core, staging CASCADE")
-        yield connection
-
-
-@pytest.fixture
-def load(conn, write_workbook, tmp_path):
-    """Run rows through the real pipeline and load them. Returns the result and the profile."""
-
-    def run(first, second=(), *, force=False):
-        df = classify_transactions(read_workbook(write_workbook(first, list(second))))
-        processed = tmp_path / "transactions.parquet"
-        df.to_parquet(processed, index=False)
-        provenance = tmp_path / "provenance.json"
-        provenance.write_text(
-            json.dumps(
-                {
-                    "download_url": "https://example.org/data.zip",
-                    "doi": "doi",
-                    "license": "CC BY 4.0",
-                    "citation": "citation",
-                    "retrieved_at_utc": "2026-12-29T00:00:00+00:00",
-                    "workbook": {"name": "workbook.xlsx", "bytes": 1, "sha256": "a" * 64},
-                }
-            ),
-            encoding="utf-8",
-        )
-        return load_transactions(conn, processed, provenance, SQL_DIR, force=force), df
-
-    return run
-
-
-@pytest.fixture
-def sample(row):
-    """A small dataset with one or more cases of every kind."""
-    first = [
-        row(invoice=500001, quantity=10, price=2.0, date="2010-01-05 10:00"),
-        row(invoice=500001, quantity=10, price=2.0, date="2010-01-05 10:00"),  # repeated line
-        row(invoice=500001, stock_code="POST", quantity=1, price=18.0, date="2010-01-05 10:00"),
-        row(invoice="C500002", quantity=-4, price=2.0, date="2010-01-05 12:00"),  # same day
-        row(invoice="C500003", quantity=-1, price=2.0, date="2010-02-07 10:00"),  # later
-        row(invoice="C500004", quantity=-1, price=9.0, date="2010-02-08 10:00"),  # no match
-        row(invoice=500005, customer_id=None, price=5.0, date="2010-02-09 10:00"),
-        row(invoice=500006, quantity=-3, price=0.0, customer_id=None, date="2010-02-10 10:00"),
-        row(invoice="A500007", stock_code="B", quantity=1, price=-7.5, customer_id=None),
-        row(invoice=500008, date="2010-12-02 10:00"),
-    ]
-    second = [
-        row(invoice=500008, date="2010-12-02 10:00"),  # overlap
-        row(invoice=500009, customer_id=14000, country="France", date="2011-11-30 10:00"),
-    ]
-    return first, second
 
 
 def dump(conn):

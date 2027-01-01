@@ -7,6 +7,7 @@
 | `staging` | Every source row unchanged (`transaction_line`), file provenance (`source_file`), the load history (`load_run`) and a view of the rows left out of `core` (`sheet_overlap`) |
 | `core` | Unique records: `customer`, `product`, `invoice`, `invoice_line` |
 | `analytics` | Views: `product_order`, `line_value`, `customer_rfm`, `cohort_retention` |
+| `data_product`, `data_product_snapshot` | Optional [data products](data_products.md) as views and as snapshots, added by the `products` step |
 
 `sql/schema.sql` and `sql/views.sql` define them. Main design choices:
 
@@ -57,6 +58,7 @@ segmentiq-data load      # only load PostgreSQL
 segmentiq-data analyze   # only reconcile and write the SQL report
 segmentiq-data segment   # only segment customers and compare SQL with Python
 segmentiq-data cohorts   # only analyze cohorts and compare SQL with Python
+segmentiq-data products  # publish and check the data products (not part of all)
 ```
 
 `load` replaces the contents in one transaction:
@@ -71,7 +73,8 @@ Any error or interruption rolls everything back and leaves the previous data in 
 file always gives the same tables, including the generated line IDs.
 
 `CREATE TABLE IF NOT EXISTS` does not alter existing tables. After changing a table in
-`sql/schema.sql`, drop the `analytics`, `core` and `staging` schemas and load again.
+`sql/schema.sql`, drop the `data_product`, `data_product_snapshot`, `analytics`, `core` and `staging`
+schemas and load again.
 
 ## Reconciliation
 

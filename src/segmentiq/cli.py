@@ -33,6 +33,19 @@ from segmentiq.cohorts import (
     retention_matrix,
     write_charts,
 )
+from segmentiq.data_products import (
+    PERSISTED,
+    VIRTUAL,
+    apply_data_products,
+    check_products,
+    compare_access,
+    core_totals,
+    is_stale,
+    read_contracts,
+    refresh_snapshots,
+    try_source_change,
+)
+from segmentiq.data_products import render_report as render_products_report
 from segmentiq.database import apply_schema, connect, load_transactions
 from segmentiq.profiling import build_profile, customer_orders
 from segmentiq.reporting import render_report
@@ -189,12 +202,46 @@ def export(data_dir: Path) -> None:
     write_text(Path("dashboards/power_bi/expected_values.json"), text)
 
 
+def products(report_dir: Path, sql_dir: Path) -> None:
+    """Publish the data products, check both access paths, and try a source change."""
+    contracts = read_contracts(sql_dir)
+    names = list(contracts["products"])
+    with connect() as conn:
+        apply_schema(conn, sql_dir)
+        apply_data_products(conn, sql_dir)
+        stale = is_stale(conn)
+        if stale:
+            refresh_snapshots(conn, names)
+        print("Refreshed the snapshots" if stale else "The snapshots hold the newest load")
+        core = core_totals(conn)
+        checks = {
+            f"{title} (`{schema}`)": check_products(conn, contracts, core, schema)
+            for title, schema in (("Views", VIRTUAL), ("Snapshots", PERSISTED))
+        }
+        failed = [
+            f"{title}, {check.name}: expected {check.expected}, found {check.actual}"
+            for title, found in checks.items()
+            for check in found
+            if not check.matches
+        ]
+        access = compare_access(conn, names)
+        failed += [f"{a.product}: view and snapshot differ" for a in access if not a.consistent]
+        if failed:
+            raise SystemExit("\n".join(["Data product checks failed:", *failed]))
+        stages = try_source_change(conn, names)
+    print(f"All {sum(map(len, checks.values()))} data product checks match")
+    write_text(
+        report_dir / "data_products_report.md",
+        render_products_report(contracts, checks, access, stages),
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="segmentiq-data", description=__doc__)
     parser.add_argument(
         "step",
-        choices=[*STEPS, "all"],
-        help="one step of the pipeline, or all of them in this order",
+        choices=[*STEPS, "all", "products"],
+        help="one step of the pipeline, all of them in this order, or the separate data products",
     )
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--report-dir", type=Path, default=Path("reports"))
@@ -221,6 +268,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         churn(args.data_dir, args.report_dir)
     if args.step in ("export", "all"):
         export(args.data_dir)
+    if args.step == "products":  # an extension, so not part of "all"
+        products(args.report_dir, args.sql_dir)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,241 @@
+{
+  "version": "1.0.0",
+  "owner": "SegmentIQ maintainer",
+  "source": "UCI Online Retail II, CC BY 4.0, through staging.transaction_line and core.invoice_line",
+  "refresh_policy": {
+    "virtual": "None. Every query reads the current core tables.",
+    "persisted": "All four snapshots are refreshed together in one transaction, after a load. The step does this when the newest load is not the one behind the snapshots."
+  },
+  "products": {
+    "sales_daily": {
+      "title": "Sales per day and country",
+      "description": "Product sales value, reversals and orders. Includes anonymous orders. Every number can be added up.",
+      "key": [
+        "sales_date",
+        "country"
+      ],
+      "lineage": [
+        "analytics.line_value",
+        "analytics.product_order"
+      ],
+      "columns": {
+        "sales_date": {
+          "type": "date",
+          "description": "Calendar day of the lines, without a time zone"
+        },
+        "country": {
+          "type": "text",
+          "description": "Country on the invoice"
+        },
+        "orders": {
+          "type": "int8",
+          "description": "Invoices with at least one product sale line, on the day of their first such line"
+        },
+        "gross_product_sales": {
+          "type": "numeric(18,3)",
+          "description": "Value in GBP of product lines that are not cancelled, with positive quantity and price"
+        },
+        "inferred_cancellations": {
+          "type": "numeric(18,3)",
+          "description": "Reversed on the day of the matching sale. Inferred from timing; the source does not say whether goods came back. Zero or negative"
+        },
+        "inferred_returns": {
+          "type": "numeric(18,3)",
+          "description": "Reversed on a later day than the matching sale. Inferred from timing; the source does not say whether goods came back. Zero or negative"
+        },
+        "unlinked_reversals": {
+          "type": "numeric(18,3)",
+          "description": "Reversals without a matching sale. Zero or negative"
+        },
+        "net_product_sales": {
+          "type": "numeric(18,3)",
+          "description": "Gross product sales plus the three reversal columns"
+        },
+        "non_product_charges": {
+          "type": "numeric(18,3)",
+          "description": "Postage, fees, discounts and similar. Never part of product sales"
+        },
+        "accounting_adjustments": {
+          "type": "numeric(18,3)",
+          "description": "Bad debt entries. Never part of product sales"
+        }
+      },
+      "checks": {
+        "Net equals gross plus reversals": "net_product_sales = gross_product_sales + inferred_cancellations + inferred_returns + unlinked_reversals",
+        "Gross is not negative": "gross_product_sales >= 0 AND orders >= 0",
+        "Reversals are not positive": "inferred_cancellations <= 0 AND inferred_returns <= 0 AND unlinked_reversals <= 0"
+      }
+    },
+    "customer_360": {
+      "title": "Customer value and segment",
+      "description": "One row per customer with at least one product order. Anonymous orders are left out. Recency and scores are relative to the day after the last transaction in the data, so a new day of data changes the recency of every customer.",
+      "key": [
+        "customer_id"
+      ],
+      "lineage": [
+        "analytics.customer_rfm",
+        "analytics.product_order"
+      ],
+      "columns": {
+        "customer_id": {
+          "type": "text",
+          "description": "Pseudonymous five-digit source ID. Treat as personal data in a real system"
+        },
+        "latest_country": {
+          "type": "text",
+          "description": "Country of the latest order; some customers have several"
+        },
+        "first_order_date": {
+          "type": "date",
+          "description": "Day of the first product order"
+        },
+        "last_order_date": {
+          "type": "date",
+          "description": "Day of the latest product order"
+        },
+        "cohort_month": {
+          "type": "date",
+          "description": "Month of the first order, as its first day"
+        },
+        "recency_days": {
+          "type": "int4",
+          "description": "Days from the last order to the day after the last transaction in the data"
+        },
+        "orders": {
+          "type": "int8",
+          "description": "Number of product orders"
+        },
+        "gross_product_sales": {
+          "type": "numeric(18,3)",
+          "description": "Gross product sales of the customer in GBP"
+        },
+        "net_product_sales": {
+          "type": "numeric(18,3)",
+          "description": "Net product sales of the customer in GBP. Can be negative"
+        },
+        "is_returning": {
+          "type": "bool",
+          "description": "More than one order"
+        },
+        "r_score": {
+          "type": "int4",
+          "description": "Recency score from 1 to 5; 5 is most recent"
+        },
+        "f_score": {
+          "type": "int4",
+          "description": "Frequency score from 1 to 5"
+        },
+        "m_score": {
+          "type": "int4",
+          "description": "Monetary score from 1 to 5, from net product sales"
+        },
+        "segment": {
+          "type": "text",
+          "description": "RFM segment. The rules are in sql/views.sql"
+        }
+      },
+      "checks": {
+        "Scores are between 1 and 5": "r_score BETWEEN 1 AND 5 AND f_score BETWEEN 1 AND 5 AND m_score BETWEEN 1 AND 5",
+        "Order dates are in order": "first_order_date <= last_order_date AND recency_days >= 1",
+        "Returning flag matches orders": "is_returning = (orders > 1) AND orders >= 1",
+        "Segment is a known name": "segment IN ('New', 'One-time', 'Champions', 'Loyal', 'At risk', 'Developing', 'Hibernating')"
+      }
+    },
+    "retention_monthly": {
+      "title": "Monthly cohort retention",
+      "description": "Share of each acquisition cohort that ordered in each later month. Months that the data does not fully cover are left out. Rates cannot be added up; use the two customer counts.",
+      "key": [
+        "cohort_month",
+        "month_number"
+      ],
+      "lineage": [
+        "analytics.cohort_retention"
+      ],
+      "columns": {
+        "cohort_month": {
+          "type": "date",
+          "description": "Month of the first order, as its first day"
+        },
+        "month_number": {
+          "type": "int4",
+          "description": "Months since the cohort month; 0 is the cohort month"
+        },
+        "cohort_size": {
+          "type": "int8",
+          "description": "Customers in the cohort"
+        },
+        "active_customers": {
+          "type": "int8",
+          "description": "Customers of the cohort with an order in that month"
+        },
+        "retention_rate": {
+          "type": "numeric(7,6)",
+          "description": "active_customers / cohort_size"
+        },
+        "may_include_older_customers": {
+          "type": "bool",
+          "description": "True for the first cohort, which also holds customers from before the data starts"
+        }
+      },
+      "checks": {
+        "Active customers fit the cohort": "active_customers BETWEEN 0 AND cohort_size AND cohort_size > 0",
+        "Rate matches the counts": "retention_rate = round(active_customers::numeric / cohort_size, 6)",
+        "Month 0 is complete": "month_number >= 0 AND (month_number > 0 OR active_customers = cohort_size)"
+      }
+    },
+    "returns_monthly": {
+      "title": "Cancellations and returns per product and month",
+      "description": "Sales and reversals of each product in the month they were recorded, so a return can fall in a later month than its sale. Products only. Every number can be added up.",
+      "key": [
+        "month",
+        "stock_code"
+      ],
+      "lineage": [
+        "analytics.line_value"
+      ],
+      "columns": {
+        "month": {
+          "type": "date",
+          "description": "Month of the lines, as its first day"
+        },
+        "stock_code": {
+          "type": "text",
+          "description": "Product code; joins to core.product"
+        },
+        "units_sold": {
+          "type": "int8",
+          "description": "Units on product sale lines"
+        },
+        "units_reversed": {
+          "type": "int8",
+          "description": "Units on reversal lines, as a positive number"
+        },
+        "reversal_lines": {
+          "type": "int8",
+          "description": "Number of reversal lines"
+        },
+        "gross_product_sales": {
+          "type": "numeric(18,3)",
+          "description": "Gross product sales in GBP"
+        },
+        "inferred_cancellations": {
+          "type": "numeric(18,3)",
+          "description": "Reversed on the day of the matching sale. Inferred from timing; the source does not say whether goods came back. Zero or negative"
+        },
+        "inferred_returns": {
+          "type": "numeric(18,3)",
+          "description": "Reversed on a later day than the matching sale. Inferred from timing; the source does not say whether goods came back. Zero or negative"
+        },
+        "unlinked_reversals": {
+          "type": "numeric(18,3)",
+          "description": "Reversals without a matching sale. Zero or negative"
+        }
+      },
+      "checks": {
+        "Counts are not negative": "units_sold >= 0 AND units_reversed >= 0 AND reversal_lines >= 0",
+        "Reversals are not positive": "inferred_cancellations <= 0 AND inferred_returns <= 0 AND unlinked_reversals <= 0",
+        "Values come with lines": "reversal_lines > 0 OR inferred_cancellations + inferred_returns + unlinked_reversals = 0"
+      }
+    }
+  }
+}

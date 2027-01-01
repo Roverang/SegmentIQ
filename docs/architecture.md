@@ -13,6 +13,8 @@ flowchart LR
     PQ -->|churn| ML[Churn model and scores]
     PG -->|export: star schema| BI[Power BI files]
     ML --> BI
+    PG -->|products: separate step| DP[Data products:<br/>views and snapshots]
+    PQ -.->|same products| NB[Spark SQL notebook]
 ```
 
 | Module in `src/segmentiq/` | Job |
@@ -24,6 +26,7 @@ flowchart LR
 | `rfm`, `cohorts` | Segmentation and retention, each also written in SQL |
 | `churn`, `churn_report` | Time-based datasets, models, evaluation, report |
 | `bi` | Power BI export and checks |
+| `data_products` | Publish, refresh and check the data products |
 | `cli` | One command per step |
 
 ## How results are checked
@@ -36,6 +39,15 @@ flowchart LR
 - Tests use small datasets with hand-calculated results, and run against a real PostgreSQL server in CI.
 
 Any failed check stops the command.
+
+## Enterprise data architecture extension
+
+This extension adds to the pipeline and changes none of its results. It is not part of `segmentiq-data all`.
+
+- **Implemented:** four [data products](data_products.md) with contracts, each as a view and as a snapshot, and a
+  Spark SQL notebook with the same products.
+- **Proposed only:** the [SAP Business Data Cloud case study](sap_business_data_cloud.md). No SAP system or Databricks
+  workspace was used.
 
 ## Methods in short
 
